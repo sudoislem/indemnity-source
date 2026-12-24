@@ -254,6 +254,12 @@ The hosted project contains the 9 demo accounts and 64 claim fixtures. To reseed
 
 The hosted Auth project sends verification emails through Identity Toolkit (`sendOobCode`) when Email/Password is enabled and the sending domain is authorized. The verify-email page asks the user to open the link in their inbox; resend calls the API route again. In emulator mode no real email can be delivered, so the page shows an **Open verification link** button with the emulator link.
 
+## Deployment
+
+- Source code: `https://github.com/sudoislem/indemnity`.
+- Vercel project: `indemnity` under the `islemamrani's projects` team.
+- `vercel.json` uses Vercel Services: the Vite client is served at `/`, and the Express API is served at `/api/*` from the same deployment. Set the variables from `client/.env` and `server/.env` in the Vercel project for Production and Preview.
+
 ## Production Firebase notes
 
 To run against a different hosted Firebase project:
