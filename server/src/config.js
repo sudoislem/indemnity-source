@@ -13,14 +13,19 @@ if (useEmulators) {
   delete process.env.FIREBASE_STORAGE_EMULATOR_HOST;
 }
 
+const configuredOrigins = (env.CLIENT_ORIGIN || 'http://127.0.0.1:5173,http://localhost:5173')
+  .split(',')
+  .map((origin) => origin.trim())
+  .filter(Boolean);
+const vercelOrigins = [env.VERCEL_PROJECT_PRODUCTION_URL, env.VERCEL_URL, env.VERCEL_BRANCH_URL]
+  .filter(Boolean)
+  .map((host) => `https://${host.replace(/^https?:\/\//, '')}`);
+
 export const config = {
   port: Number.parseInt(env.PORT, 10) > 0 ? Number.parseInt(env.PORT, 10) : 5050,
   nodeEnv: env.NODE_ENV || 'development',
   isProduction: env.NODE_ENV === 'production',
-  clientOrigins: (env.CLIENT_ORIGIN || 'http://127.0.0.1:5173,http://localhost:5173')
-    .split(',')
-    .map((origin) => origin.trim())
-    .filter(Boolean),
+  clientOrigins: [...new Set([...configuredOrigins, ...vercelOrigins])],
   firebase: {
     projectId: env.FIREBASE_PROJECT_ID || 'indemnity-2ab82',
     apiKey: env.FIREBASE_API_KEY || '',
