@@ -1,0 +1,32 @@
+{
+  "name": "indemnity",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "install:all": "npm install && npm --prefix server install && npm --prefix client install",
+    "emulators": "firebase emulators:start --only auth,firestore,storage --project indemnity-2ab82",
+    "emulators:seed": "firebase emulators:exec --only auth,firestore,storage --project indemnity-2ab82 \"npm --prefix server run seed\"",
+    "seed": "npm --prefix server run seed",
+    "dev": "concurrently -k -n server,client -c yellow,cyan \"npm --prefix server run dev\" \"npm --prefix client run dev\"",
+    "dev:server": "npm --prefix server run dev",
+    "dev:client": "npm --prefix client run dev",
+    "build": "npm --prefix client run build",
+    "check": "npm --prefix client run build && npm --prefix server run check"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "dotenv": "^16.5.0",
+    "express": "^4.21.2",
+    "express-rate-limit": "^7.5.0",
+    "firebase-admin": "^13.4.0",
+    "helmet": "^8.1.0",
+    "multer": "^2.0.0",
+    "sharp": "^0.34.2",
+    "zod": "^3.25.56"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2",
+    "firebase-tools": "^13.29.1"
+  }
+}
