@@ -1,9 +1,8 @@
-import { readFileSync } from 'node:fs';
+import wilayas from './wilayas.json' with { type: 'json' };
+import algeriaGeometry from './algeria.geo.json' with { type: 'json' };
 
-const loadJson = (name) => JSON.parse(readFileSync(new URL(`./${name}`, import.meta.url), 'utf8'));
+export { wilayas, algeriaGeometry };
 
-export const wilayas = loadJson('wilayas.json');
-export const algeriaGeometry = loadJson('algeria.geo.json');
 export const wilayaByCode = new Map(wilayas.map((wilaya) => [wilaya.code, wilaya]));
 
 export function getCommune(wilayaCode, communeCode) {

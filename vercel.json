@@ -14,12 +14,7 @@
     "server": {
       "root": "server",
       "framework": "express",
-      "entrypoint": "src/app.js",
-      "functions": {
-        "src/app.js": {
-          "includeFiles": "src/data/**"
-        }
-      }
+      "entrypoint": "src/app.js"
     }
   },
   "rewrites": [
