@@ -3521,9 +3521,10 @@ h1, h2, h3, h4, h5, h6, p {
 }
 
 .receipt-logo {
-  width: 34px;
-  height: 34px;
-  color: var(--accent);
+  display: block;
+  width: 42px;
+  height: 42px;
+  object-fit: contain;
   flex: none;
 }
 
@@ -4379,6 +4380,8 @@ h1, h2, h3, h4, h5, h6, p {
 
   .receipt-sheet .receipt-logo {
     color: #111111 !important;
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
   }
 
   .receipt-sheet .receipt-status {
