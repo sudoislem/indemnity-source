@@ -148,46 +148,6 @@ export default function Landing() {
         .fromTo('.hero-line-inner', { yPercent: 130 }, { yPercent: 0, duration: 1.35, stagger: 0.14, ease: 'expo.out', clearProps: 'transform' })
         .fromTo('.hero-actions', { autoAlpha: 0, y: 26 }, { autoAlpha: 1, y: 0, duration: 0.85, ease: 'expo.out', clearProps: 'transform' }, '-=0.78');
 
-      gsap.to('.hero-inner', {
-        yPercent: -10,
-        opacity: 0.3,
-        ease: 'none',
-        scrollTrigger: {
-          trigger: '.hero',
-          start: 'top top',
-          end: 'bottom top',
-          scrub: 0.4
-        }
-      });
-
-      gsap.fromTo(
-        '.hero-backdrop',
-        { yPercent: 0, scale: 1 },
-        {
-          yPercent: 16,
-          scale: 1.08,
-          ease: 'none',
-          scrollTrigger: {
-            trigger: '.hero',
-            start: 'top top',
-            end: 'bottom top',
-            scrub: 0.5
-          }
-        }
-      );
-
-      gsap.to('.hero-halo', {
-        rotate: 26,
-        yPercent: 12,
-        ease: 'none',
-        scrollTrigger: {
-          trigger: '.hero',
-          start: 'top top',
-          end: 'bottom top',
-          scrub: 0.8
-        }
-      });
-
       gsap.fromTo(
         '.statement-head',
         { autoAlpha: 0, y: 22 },
@@ -197,23 +157,6 @@ export default function Landing() {
           duration: 0.8,
           ease: 'power3.out',
           scrollTrigger: { trigger: '.statement-section', start: 'top 84%' }
-        }
-      );
-
-      gsap.fromTo(
-        '.statement-word',
-        { opacity: 0.12, yPercent: 18 },
-        {
-          opacity: 1,
-          yPercent: 0,
-          stagger: 0.07,
-          ease: 'none',
-          scrollTrigger: {
-            trigger: '.statement-section',
-            start: 'top 78%',
-            end: 'bottom 64%',
-            scrub: 0.5
-          }
         }
       );
 
@@ -254,21 +197,6 @@ export default function Landing() {
           onUpdate: (self) => drawLoop(self.progress)
         });
       }
-
-      gsap.fromTo(
-        '.stats-list',
-        { y: 44 },
-        {
-          y: 0,
-          ease: 'none',
-          scrollTrigger: {
-            trigger: '.stats-list',
-            start: 'top 96%',
-            end: 'top 62%',
-            scrub: 0.9
-          }
-        }
-      );
 
       const statsTimeline = gsap.timeline({
         scrollTrigger: { trigger: '.stats-list', start: 'top 86%', once: true }
@@ -314,23 +242,6 @@ export default function Landing() {
           end: 'bottom 38%',
           toggleClass: { targets: row, className: 'is-active' }
         });
-        const number = row.querySelector('.step-number');
-        if (number) {
-          gsap.fromTo(
-            number,
-            { y: 22 },
-            {
-              y: -22,
-              ease: 'none',
-              scrollTrigger: {
-                trigger: row,
-                start: 'top bottom',
-                end: 'bottom top',
-                scrub: 0.7
-              }
-            }
-          );
-        }
       });
 
       gsap.fromTo(
@@ -354,23 +265,6 @@ export default function Landing() {
           duration: 1,
           ease: 'expo.out',
           scrollTrigger: { trigger: '.verify-band', start: 'top 80%' }
-        }
-      );
-
-      gsap.fromTo(
-        '.verify-pass',
-        { y: 44, rotateY: -14, rotateX: 8, transformPerspective: 1000 },
-        {
-          y: -34,
-          rotateY: 6,
-          rotateX: -2,
-          ease: 'none',
-          scrollTrigger: {
-            trigger: '.verify-band',
-            start: 'top bottom',
-            end: 'bottom top',
-            scrub: 0.8
-          }
         }
       );
 
