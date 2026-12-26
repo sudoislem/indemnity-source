@@ -551,6 +551,13 @@ export default {
     statusQueued: "La demande {{code}} est de nouveau en attente d’examen.",
     claimNote: "Nouvelle note sur {{code}} : {{note}}",
     contactMessage: "Nouveau message de contact de {{name}} · {{subject}} : {{message}}",
+    responded: "Répondu",
+    respondedConfirm1Title: "Marquer ce message comme répondu ?",
+    respondedConfirm1Text: "Ce message de contact sera marqué comme répondu. Vous confirmerez une seconde fois avant qu’il soit effacé.",
+    respondedConfirm2Title: "Effacer ce message ?",
+    respondedConfirm2Text: "Le message sera supprimé des notifications de tout le personnel. Le journal d’audit en garde une copie.",
+    respondedConfirm: "Effacer le message",
+    respondedDone: "Message marqué comme répondu et effacé.",
     fallback: "Il y a une mise à jour sur la demande {{code}}."
   },
   receipt: {
@@ -666,6 +673,7 @@ export default {
     ROLE_GUARD: "Cette action n’est pas autorisée pour ce rôle.",
     SELF_ACTION_FORBIDDEN: "Vous ne pouvez pas modifier votre propre compte ici.",
     NOTIFICATION_NOT_FOUND: "Notification introuvable.",
+    INVALID_NOTIFICATION: "Seules les notifications de message de contact peuvent être effacées.",
     CORS_DENIED: "Cette origine n’est pas autorisée à appeler l’API.",
     INVALID_ROLE: "Rôle invalide.",
     fields: {
