@@ -551,6 +551,13 @@ export default {
     statusQueued: 'Claim {{code}} is queued for review again.',
     claimNote: 'New note on {{code}}: {{note}}',
     contactMessage: 'New contact message from {{name}} · {{subject}}: {{message}}',
+    responded: 'Responded',
+    respondedConfirm1Title: 'Mark this message as responded?',
+    respondedConfirm1Text: 'This contact message will be marked as responded. You will confirm again before it is cleared.',
+    respondedConfirm2Title: 'Clear this message?',
+    respondedConfirm2Text: 'The message will be removed from notifications for all staff. The audit log keeps a copy of the message.',
+    respondedConfirm: 'Clear message',
+    respondedDone: 'Message marked as responded and cleared.',
     fallback: 'There is an update on claim {{code}}.'
   },
   receipt: {
@@ -666,6 +673,7 @@ export default {
     ROLE_GUARD: 'This action is not allowed for that account role.',
     SELF_ACTION_FORBIDDEN: 'You cannot change your own account here.',
     NOTIFICATION_NOT_FOUND: 'Notification not found.',
+    INVALID_NOTIFICATION: 'Only contact message notifications can be cleared.',
     CORS_DENIED: 'This origin is not allowed to call the API.',
     INVALID_ROLE: 'Role is not valid.',
     fields: {
