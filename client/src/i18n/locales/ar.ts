@@ -551,6 +551,13 @@ export default {
     statusQueued: 'أعيد الطلب {{code}} إلى قائمة الانتظار للمراجعة.',
     claimNote: 'ملاحظة جديدة على {{code}}: {{note}}',
     contactMessage: 'رسالة تواصل جديدة من {{name}} · {{subject}}: {{message}}',
+    responded: 'تم الرد',
+    respondedConfirm1Title: 'تحديد هذه الرسالة كمُجاب عليها؟',
+    respondedConfirm1Text: 'ستُحدَّد رسالة التواصل هذه كمُجاب عليها. ستؤكد مرة ثانية قبل حذفها.',
+    respondedConfirm2Title: 'حذف هذه الرسالة؟',
+    respondedConfirm2Text: 'ستُحذف الرسالة من إشعارات جميع الموظفين. يحتفظ سجل التدقيق بنسخة من الرسالة.',
+    respondedConfirm: 'حذف الرسالة',
+    respondedDone: 'تم تحديد الرسالة كمُجاب عليها وحذفها.',
     fallback: 'هناك تحديث على الطلب {{code}}.'
   },
   receipt: {
@@ -666,6 +673,7 @@ export default {
     ROLE_GUARD: 'هذا الإجراء غير مسموح لدور هذا الحساب.',
     SELF_ACTION_FORBIDDEN: 'لا يمكنك تعديل حسابك الخاص من هنا.',
     NOTIFICATION_NOT_FOUND: 'الإشعار غير موجود.',
+    INVALID_NOTIFICATION: 'يمكن حذف إشعارات رسائل التواصل فقط.',
     CORS_DENIED: 'هذا المصدر غير مسموح له باستدعاء الواجهة.',
     INVALID_ROLE: 'الدور غير صالح.',
     fields: {
