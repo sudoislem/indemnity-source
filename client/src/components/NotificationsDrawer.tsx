@@ -1,9 +1,10 @@
 import { useCallback, useEffect, useState } from 'react';
-import { ActionIcon, Button, Drawer, Indicator, Skeleton, Tooltip } from '@mantine/core';
+import { ActionIcon, Alert, Button, Drawer, Indicator, Modal, Skeleton, Tooltip } from '@mantine/core';
 import { useMediaQuery } from '@mantine/hooks';
-import { IconBell, IconBellOff, IconCheck, IconFileDescription, IconMail, IconMessageCircle } from '@tabler/icons-react';
+import { notifications } from '@mantine/notifications';
+import { IconBell, IconBellOff, IconCheck, IconFileDescription, IconMail, IconMessageCircle, IconTrash } from '@tabler/icons-react';
 import { useTranslation } from 'react-i18next';
-import { api } from '../lib/api';
+import { api, errorMessageKey } from '../lib/api';
 import { useAuth } from '../context/AuthContext';
 import { formatNumber, formatDateTime } from '../lib/format';
 import EmptyState from './EmptyState';
@@ -37,13 +38,18 @@ function notificationText(notification, t, language) {
 
 export default function NotificationBell() {
   const { t, i18n } = useTranslation();
-  const { user } = useAuth();
+  const { user, role } = useAuth();
   const isMobile = useMediaQuery('(max-width: 48em)');
   const [opened, setOpened] = useState(false);
   const [items, setItems] = useState([]);
   const [unread, setUnread] = useState(0);
   const [loading, setLoading] = useState(false);
+  const [respondTarget, setRespondTarget] = useState(null);
+  const [respondStep, setRespondStep] = useState(0);
+  const [respondBusy, setRespondBusy] = useState(false);
+  const [respondError, setRespondError] = useState('');
   const language = i18n.language || 'en';
+  const canRespond = role === 'employee' || role === 'super_admin';
 
   const load = useCallback(async (showLoader = false) => {
     if (!user) {
@@ -69,6 +75,9 @@ export default function NotificationBell() {
     if (!user) {
       setItems([]);
       setUnread(0);
+      setRespondTarget(null);
+      setRespondStep(0);
+      setRespondError('');
       return undefined;
     }
     load(false);
@@ -102,6 +111,45 @@ export default function NotificationBell() {
       setUnread(0);
     } catch {
       return;
+    }
+  };
+
+  const openRespond = (notification) => {
+    setRespondTarget(notification);
+    setRespondStep(1);
+    setRespondError('');
+  };
+
+  const closeRespond = () => {
+    if (respondBusy) {
+      return;
+    }
+    setRespondTarget(null);
+    setRespondStep(0);
+    setRespondError('');
+  };
+
+  const confirmRespond = async () => {
+    if (!respondTarget || respondBusy) {
+      return;
+    }
+    setRespondBusy(true);
+    setRespondError('');
+    try {
+      await api.post(`/api/notifications/${respondTarget.id}/responded`, {});
+      const contactId = respondTarget.data?.contactId;
+      const matches = (item) => item.id === respondTarget.id || (contactId && item.data?.contactId === contactId);
+      const removed = items.filter(matches);
+      setItems((current) => current.filter((item) => !matches(item)));
+      setUnread((current) => Math.max(0, current - removed.filter((item) => !item.read).length));
+      setRespondBusy(false);
+      setRespondTarget(null);
+      setRespondStep(0);
+      notifications.show({ color: 'indemnity', message: t('notifications.respondedDone'), autoClose: 4000 });
+      load(false);
+    } catch (error) {
+      setRespondError(t(errorMessageKey(error)));
+      setRespondBusy(false);
     }
   };
 
@@ -160,11 +208,21 @@ export default function NotificationBell() {
         ) : null}
         <div className="notification-list">
           {items.map((notification) => (
-            <button
+            <div
               key={notification.id}
-              type="button"
+              role="button"
+              tabIndex={0}
               className={`notification-card ${notification.read ? '' : 'is-unread'}`}
               onClick={() => markRead(notification)}
+              onKeyDown={(event) => {
+                if (event.target !== event.currentTarget) {
+                  return;
+                }
+                if (event.key === 'Enter' || event.key === ' ') {
+                  event.preventDefault();
+                  markRead(notification);
+                }
+              }}
               aria-label={`${notificationText(notification, t, language)} ${notification.read ? '' : t('notifications.markRead')}`}
             >
               <span className="notification-icon" aria-hidden="true">
@@ -179,12 +237,66 @@ export default function NotificationBell() {
                   {notificationText(notification, t, language)}
                 </span>
                 <span className="notification-time mono tnum">{formatDateTime(notification.createdAt, language)}</span>
+                {canRespond && notification.type === 'contact_message' ? (
+                  <Button
+                    size="compact-xs"
+                    variant="light"
+                    color="indemnity"
+                    leftSection={<IconCheck size={13} aria-hidden="true" />}
+                    style={{ alignSelf: 'flex-start', marginTop: 4 }}
+                    onClick={(event) => {
+                      event.stopPropagation();
+                      openRespond(notification);
+                    }}
+                  >
+                    {t('notifications.responded')}
+                  </Button>
+                ) : null}
               </span>
               {!notification.read ? <span className="unread-dot" aria-hidden="true" /> : null}
-            </button>
+            </div>
           ))}
         </div>
       </Drawer>
+
+      <Modal
+        opened={Boolean(respondTarget) && respondStep === 1}
+        onClose={closeRespond}
+        title={t('notifications.respondedConfirm1Title')}
+        size="md"
+      >
+        <div className="modal-body-stack">
+          <div className="modal-icon-row">
+            <span className="modal-icon modal-icon-accent" aria-hidden="true"><IconCheck size={22} stroke={1.6} /></span>
+            <p>{t('notifications.respondedConfirm1Text')}</p>
+          </div>
+          <div className="modal-actions">
+            <Button variant="subtle" color="gray" onClick={closeRespond}>{t('common.cancel')}</Button>
+            <Button color="indemnity" onClick={() => setRespondStep(2)}>{t('common.confirm')}</Button>
+          </div>
+        </div>
+      </Modal>
+
+      <Modal
+        opened={Boolean(respondTarget) && respondStep === 2}
+        onClose={closeRespond}
+        title={t('notifications.respondedConfirm2Title')}
+        size="md"
+      >
+        <div className="modal-body-stack">
+          {respondError ? (
+            <Alert color="orange" variant="light" role="alert">{respondError}</Alert>
+          ) : null}
+          <div className="modal-icon-row">
+            <span className="modal-icon modal-icon-red" aria-hidden="true"><IconTrash size={22} stroke={1.6} /></span>
+            <p>{t('notifications.respondedConfirm2Text')}</p>
+          </div>
+          <div className="modal-actions">
+            <Button variant="subtle" color="gray" onClick={closeRespond} disabled={respondBusy}>{t('common.cancel')}</Button>
+            <Button color="orange" onClick={confirmRespond} loading={respondBusy}>{t('notifications.respondedConfirm')}</Button>
+          </div>
+        </div>
+      </Modal>
     </>
   );
 }
