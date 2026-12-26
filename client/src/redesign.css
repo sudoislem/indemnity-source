@@ -129,16 +129,11 @@ a:hover {
   display: flex;
   align-items: center;
   justify-content: center;
-  background: #000000;
-  color: #FFFFFF;
+  background: var(--surface-2);
+  color: var(--text);
   pointer-events: none;
   will-change: transform;
   overflow: hidden;
-}
-
-[data-theme='dark'] .page-transition-curtain {
-  background: #FFFFFF;
-  color: #000000;
 }
 
 .page-transition-mark {
