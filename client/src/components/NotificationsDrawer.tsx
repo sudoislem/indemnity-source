@@ -5,16 +5,16 @@ import { IconBell, IconBellOff, IconCheck, IconFileDescription, IconMail, IconMe
 import { useTranslation } from 'react-i18next';
 import { api } from '../lib/api';
 import { useAuth } from '../context/AuthContext';
-import { formatDzd, formatDateTime } from '../lib/format';
+import { formatNumber, formatDateTime } from '../lib/format';
 import EmptyState from './EmptyState';
 
-function notificationText(notification, t, language, dzdLabel) {
+function notificationText(notification, t, language) {
   const data = notification.data || {};
   if (notification.type === 'status_changed') {
     if (data.status === 'resolved') {
       return t('notifications.statusResolved', {
         code: data.claimCode,
-        amount: formatDzd(data.amount, language, dzdLabel)
+        amount: formatNumber(data.amount, language)
       });
     }
     if (data.status === 'refused') {
@@ -44,7 +44,6 @@ export default function NotificationBell() {
   const [unread, setUnread] = useState(0);
   const [loading, setLoading] = useState(false);
   const language = i18n.language || 'en';
-  const dzdLabel = t('common.dzd');
 
   const load = useCallback(async (showLoader = false) => {
     if (!user) {
@@ -166,7 +165,7 @@ export default function NotificationBell() {
               type="button"
               className={`notification-card ${notification.read ? '' : 'is-unread'}`}
               onClick={() => markRead(notification)}
-              aria-label={`${notificationText(notification, t, language, dzdLabel)} ${notification.read ? '' : t('notifications.markRead')}`}
+              aria-label={`${notificationText(notification, t, language)} ${notification.read ? '' : t('notifications.markRead')}`}
             >
               <span className="notification-icon" aria-hidden="true">
                 {notification.type === 'contact_message'
@@ -177,7 +176,7 @@ export default function NotificationBell() {
               </span>
               <span className="notification-body">
                 <span className="notification-text">
-                  {notificationText(notification, t, language, dzdLabel)}
+                  {notificationText(notification, t, language)}
                 </span>
                 <span className="notification-time mono tnum">{formatDateTime(notification.createdAt, language)}</span>
               </span>
