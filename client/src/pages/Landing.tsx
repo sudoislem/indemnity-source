@@ -142,40 +142,11 @@ export default function Landing() {
     if (!introDone) {
       return undefined;
     }
-    const hero = rootRef.current?.querySelector('.hero') as HTMLElement | null;
-    const handlePointer = (event: PointerEvent) => {
-      if (!hero) {
-        return;
-      }
-      const rect = hero.getBoundingClientRect();
-      const x = ((event.clientX - rect.left) / rect.width) * 100;
-      const y = ((event.clientY - rect.top) / rect.height) * 100;
-      hero.style.setProperty('--mx', `${Math.max(0, Math.min(100, x)).toFixed(1)}%`);
-      hero.style.setProperty('--my', `${Math.max(0, Math.min(100, y)).toFixed(1)}%`);
-    };
-    hero?.addEventListener('pointermove', handlePointer);
-
     const context = gsap.context(() => {
-      gsap.fromTo(
-        '.landing-progress span',
-        { scaleX: 0 },
-        {
-          scaleX: 1,
-          ease: 'none',
-          scrollTrigger: {
-            trigger: rootRef.current,
-            start: 'top top',
-            end: 'bottom bottom',
-            scrub: 0.35
-          }
-        }
-      );
-
       const heroTimeline = gsap.timeline({ defaults: { ease: 'power3.out' } });
       heroTimeline
         .fromTo('.hero-line-inner', { yPercent: 130 }, { yPercent: 0, duration: 1.35, stagger: 0.14, ease: 'expo.out', clearProps: 'transform' })
-        .fromTo('.hero-actions', { autoAlpha: 0, y: 26 }, { autoAlpha: 1, y: 0, duration: 0.85, ease: 'expo.out', clearProps: 'transform' }, '-=0.78')
-        .fromTo('.hero-scroll', { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.7 }, '-=0.45');
+        .fromTo('.hero-actions', { autoAlpha: 0, y: 26 }, { autoAlpha: 1, y: 0, duration: 0.85, ease: 'expo.out', clearProps: 'transform' }, '-=0.78');
 
       gsap.to('.hero-inner', {
         yPercent: -10,
@@ -363,6 +334,18 @@ export default function Landing() {
       });
 
       gsap.fromTo(
+        '.verify-title',
+        { autoAlpha: 0, y: 26 },
+        {
+          autoAlpha: 1,
+          y: 0,
+          duration: 0.9,
+          ease: 'power3.out',
+          scrollTrigger: { trigger: '.verify-band', start: 'top 82%' }
+        }
+      );
+
+      gsap.fromTo(
         '.verify-panel',
         { autoAlpha: 0, y: 46 },
         {
@@ -414,7 +397,6 @@ export default function Landing() {
     });
     return () => {
       active = false;
-      hero?.removeEventListener('pointermove', handlePointer);
       context.revert();
     };
   }, [introDone, language]);
@@ -431,12 +413,10 @@ export default function Landing() {
   return (
     <div ref={rootRef} className={`landing ${introDone ? '' : 'is-intro'}`}>
       {showIntro ? <IntroCurtain onReveal={handleIntroReveal} onComplete={handleIntroComplete} /> : null}
-      <div className="landing-progress" aria-hidden="true"><span /></div>
       <SiteHeader />
       <main id="main-content">
         <section className="hero" aria-labelledby="hero-title">
           <div className="hero-backdrop" aria-hidden="true">
-            <div className="hero-spotlight" />
             <div className="hero-halo" />
             <div className="hero-embers">
               {EMBERS.map((ember, index) => (
@@ -480,7 +460,6 @@ export default function Landing() {
               </div>
             </div>
           </div>
-          <div className="hero-scroll" aria-hidden="true"><span /></div>
         </section>
 
         <section className="ticker-section" aria-hidden="true">
@@ -582,7 +561,7 @@ export default function Landing() {
               <div className="verify-inner">
                 <div className="verify-copy">
                   <span className="section-kicker mono verify-kicker">{t('landing.verifyKicker')}</span>
-                  <h2><RevealWords text={t('landing.verifyTitle')} /></h2>
+                  <h2 className="verify-title">{t('landing.verifyTitle')}</h2>
                   <p>{t('landing.verifyText')}</p>
                 </div>
                 <div className="verify-side">

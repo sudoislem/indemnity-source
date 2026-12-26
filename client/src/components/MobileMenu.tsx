@@ -8,7 +8,7 @@ import { useTranslation } from 'react-i18next';
 import Logo from './Logo';
 import LanguageSwitcher from './LanguageSwitcher';
 import ThemeToggle from './ThemeToggle';
-import { startLenis, stopLenis } from '../lib/lenis';
+import { lockPageScroll, unlockPageScroll } from '../lib/scroll';
 
 const SLIDE_EASE: [number, number, number, number] = [0.4, 0, 0.2, 1];
 const EXIT_EASE: [number, number, number, number] = [0.4, 0, 1, 1];
@@ -38,32 +38,26 @@ export default function MobileMenu({ opened, onClose, home = '/', links, childre
   const { t, i18n } = useTranslation();
   const closeRef = useRef<HTMLButtonElement | null>(null);
   const onCloseRef = useRef(onClose);
-  const restartTimer = useRef(0);
   onCloseRef.current = onClose;
 
   useEffect(() => {
     if (!opened) {
       return undefined;
     }
-    const previousOverflow = document.body.style.overflow;
-    document.body.style.overflow = 'hidden';
-    window.clearTimeout(restartTimer.current);
-    stopLenis();
+    lockPageScroll();
     const handleKey = (event: KeyboardEvent) => {
       if (event.key === 'Escape') {
         onCloseRef.current?.();
       }
     };
     window.addEventListener('keydown', handleKey);
-    const focusTimer = window.setTimeout(() => {
+    const openTimer = window.setTimeout(() => {
       closeRef.current?.focus({ preventScroll: true });
     }, 320);
     return () => {
-      window.clearTimeout(focusTimer);
+      window.clearTimeout(openTimer);
       window.removeEventListener('keydown', handleKey);
-      document.body.style.overflow = previousOverflow;
-      window.clearTimeout(restartTimer.current);
-      restartTimer.current = window.setTimeout(startLenis, CLOSE_MS + 40);
+      unlockPageScroll();
     };
   }, [opened]);
 
@@ -76,13 +70,12 @@ export default function MobileMenu({ opened, onClose, home = '/', links, childre
           role="dialog"
           aria-modal="true"
           aria-label={t('common.menu')}
-          data-lenis-prevent
           dir={i18n.dir()}
           initial={{ y: '-100%' }}
           animate={{ y: '0%', transition: { duration: 0.52, ease: SLIDE_EASE } }}
           exit={{ y: '-100%', transition: { duration: CLOSE_MS / 1000, ease: EXIT_EASE } }}
         >
-          <div className="mobile-menu-scroll" data-lenis-prevent>
+          <div className="mobile-menu-scroll">
             <motion.div
               className="mobile-menu-top container"
               initial={{ opacity: 0, y: -12 }}

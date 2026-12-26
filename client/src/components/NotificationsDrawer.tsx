@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useState } from 'react';
 import { ActionIcon, Button, Drawer, Indicator, Skeleton, Tooltip } from '@mantine/core';
 import { useMediaQuery } from '@mantine/hooks';
-import { IconBell, IconBellOff, IconCheck, IconFileDescription, IconMessageCircle } from '@tabler/icons-react';
+import { IconBell, IconBellOff, IconCheck, IconFileDescription, IconMail, IconMessageCircle } from '@tabler/icons-react';
 import { useTranslation } from 'react-i18next';
 import { api } from '../lib/api';
 import { useAuth } from '../context/AuthContext';
@@ -24,6 +24,13 @@ function notificationText(notification, t, language, dzdLabel) {
   }
   if (notification.type === 'claim_note') {
     return t('notifications.claimNote', { code: data.claimCode, note: data.note || '' });
+  }
+  if (notification.type === 'contact_message') {
+    return t('notifications.contactMessage', {
+      name: data.name || data.email || '',
+      subject: data.subject || '',
+      message: data.message || ''
+    });
   }
   return t('notifications.fallback', { code: data.claimCode || '' });
 }
@@ -162,9 +169,11 @@ export default function NotificationBell() {
               aria-label={`${notificationText(notification, t, language, dzdLabel)} ${notification.read ? '' : t('notifications.markRead')}`}
             >
               <span className="notification-icon" aria-hidden="true">
-                {notification.type === 'claim_note'
-                  ? <IconMessageCircle size={18} stroke={1.6} />
-                  : <IconFileDescription size={18} stroke={1.6} />}
+                {notification.type === 'contact_message'
+                  ? <IconMail size={18} stroke={1.6} />
+                  : notification.type === 'claim_note'
+                    ? <IconMessageCircle size={18} stroke={1.6} />
+                    : <IconFileDescription size={18} stroke={1.6} />}
               </span>
               <span className="notification-body">
                 <span className="notification-text">

@@ -22,12 +22,12 @@ import { formatDzd, formatNumber, formatShortMonth, localizedName } from '../../
 import { localeFor } from '../../i18n/index';
 
 const STATUS_COLORS = {
-  queued: '#FF5A1F',
-  resolved: '#16A34A',
-  refused: '#E84A10'
+  queued: '#FE5A1E',
+  resolved: '#FF9A66',
+  refused: '#8F2808'
 };
 
-const CATEGORY_COLORS = ['#FF5A1F', '#0284C7', '#16A34A', '#E84A10', '#7C3AED', '#D97706'];
+const CATEGORY_COLORS = ['#FE5A1E', '#0284C7', '#FF9A66', '#C2410C', '#7C3AED', '#D97706'];
 
 export default function StaffDashboard() {
   const { t, i18n } = useTranslation();
@@ -190,12 +190,12 @@ export default function StaffDashboard() {
                   <AreaChart data={trendChart} margin={{ top: 10, right: rtl ? 8 : 16, left: rtl ? 16 : 8, bottom: 0 }}>
                     <defs>
                       <linearGradient id="requestedFill" x1="0" y1="0" x2="0" y2="1">
-                        <stop offset="0%" stopColor="#FF5A1F" stopOpacity={0.28} />
-                        <stop offset="100%" stopColor="#FF5A1F" stopOpacity={0} />
+                        <stop offset="0%" stopColor="#FE5A1E" stopOpacity={0.28} />
+                        <stop offset="100%" stopColor="#FE5A1E" stopOpacity={0} />
                       </linearGradient>
                       <linearGradient id="disbursedFill" x1="0" y1="0" x2="0" y2="1">
-                        <stop offset="0%" stopColor="#16A34A" stopOpacity={0.22} />
-                        <stop offset="100%" stopColor="#16A34A" stopOpacity={0} />
+                        <stop offset="0%" stopColor="#FF9A66" stopOpacity={0.22} />
+                        <stop offset="100%" stopColor="#FF9A66" stopOpacity={0} />
                       </linearGradient>
                     </defs>
                     <CartesianGrid stroke="var(--border)" strokeDasharray="3 5" vertical={false} />
@@ -217,7 +217,7 @@ export default function StaffDashboard() {
                       type="monotone"
                       dataKey="requested"
                       name={t('staff.seriesRequested')}
-                      stroke="#FF5A1F"
+                      stroke="#FE5A1E"
                       strokeWidth={2}
                       fill="url(#requestedFill)"
                       activeDot={{ r: 4 }}
@@ -226,7 +226,7 @@ export default function StaffDashboard() {
                       type="monotone"
                       dataKey="disbursed"
                       name={t('staff.seriesDisbursed')}
-                      stroke="#16A34A"
+                      stroke="#FF9A66"
                       strokeWidth={2}
                       fill="url(#disbursedFill)"
                       activeDot={{ r: 4 }}

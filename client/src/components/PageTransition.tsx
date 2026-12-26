@@ -3,6 +3,7 @@ import type { ReactNode } from 'react';
 import { useBlocker, useLocation } from 'react-router-dom';
 import { motion, useAnimationControls, useScroll, useSpring } from 'motion/react';
 import { beginPageTransition, revealPage } from '../lib/pageReveal';
+import logoUrl from '../assets/logo.png';
 
 const EXPO_EASE: [number, number, number, number] = [0.87, 0, 0.13, 1];
 const COVER_DURATION = 0.55;
@@ -121,7 +122,10 @@ export default function PageTransition({ children, className = '' }: PageTransit
         initial={{ y: '100%', visibility: 'hidden' }}
         animate={controls}
       >
-        <span className="page-transition-mark" dir="ltr">Indemnity</span>
+        <div className="page-transition-mark" dir="ltr">
+          <img className="page-transition-logo" src={logoUrl} alt="" draggable={false} />
+          <span>Indemnity</span>
+        </div>
       </motion.div>
       <motion.div className="scroll-progress" style={{ scaleX: progress }} aria-hidden="true" />
     </>

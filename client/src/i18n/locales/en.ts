@@ -275,7 +275,7 @@ export default {
     captchaPlaceholder: 'Enter the code',
     accountDisabled: 'This account is disabled. Contact the platform team.',
     ageHint: 'You must be 18 or older.',
-    adultConfirm: 'I confirm that I am 18 years old or older.',
+    adultConfirm: 'I confirm that I am 18 years old or older, and I am not using a fake age and birth date.',
     termsPrefix: 'I have read and accept the ',
     termsLink: 'Terms and Conditions',
     signOut: 'Sign out'
@@ -550,6 +550,7 @@ export default {
     statusRefused: 'Claim {{code}} was refused. Reason: {{reason}}',
     statusQueued: 'Claim {{code}} is queued for review again.',
     claimNote: 'New note on {{code}}: {{note}}',
+    contactMessage: 'New contact message from {{name}} · {{subject}}: {{message}}',
     fallback: 'There is an update on claim {{code}}.'
   },
   receipt: {

@@ -26,8 +26,7 @@ export default function SiteFooter({ variant = 'page' }) {
       { to: '/staff/claims', label: t('nav.claims') },
       { to: '/staff/map', label: t('nav.map') },
       { to: '/staff/dashboard', label: t('nav.dashboard') },
-      { to: '/staff/citizens', label: t('nav.citizens') },
-      { to: '/staff/settings', label: t('nav.settings') }
+      { to: '/staff/citizens', label: t('nav.citizens') }
     ];
     if (role === 'super_admin') {
       portal.push(
@@ -35,6 +34,7 @@ export default function SiteFooter({ variant = 'page' }) {
         { to: '/staff/audit', label: t('nav.audit') }
       );
     }
+    portal.push({ to: '/staff/settings', label: t('nav.settings') });
   } else {
     portal = [
       { to: '/signin', label: t('nav.signIn') },
@@ -84,6 +84,7 @@ export default function SiteFooter({ variant = 'page' }) {
         <div className="footer-bottom">
           <span>© {new Date().getFullYear()} Indemnity</span>
           <span>{t('landing.footerRights')}</span>
+          <span>Made by Islem Amrani</span>
         </div>
       </div>
     </footer>

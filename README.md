@@ -2,11 +2,11 @@
 
 Indemnity is a mobile-responsive full-stack web platform for forest fire compensation claims in Algeria. It moves a paper-based process into one trackable digital flow: a citizen files a claim with photos, a location on the map, and an amount in DZD; staff review, resolve, or refuse it with a reason; every action is recorded in the claim timeline and the audit log; and every claim code can be verified publicly without exposing private citizen data.
 
-The interface is minimal and themeable: pure white background, pure black text, and fire orange accents by default, with a persisted dark theme toggle. It uses English, French, and Arabic with full RTL support, Lenis smooth scrolling, GSAP motion, and clean JavaScript and JSX. Generated source files contain no code comments.
+The interface is minimal and themeable: pure white background, pure black text, and fire orange accents by default, with a persisted dark theme toggle. It uses English, French, and Arabic with full RTL support, native scrolling with GSAP motion, and clean JavaScript and JSX.
 
 ## Stack
 
-- Client: React 19, Vite, React Router, Mantine UI, GSAP with ScrollTrigger, Lenis smooth scroll, MapLibre GL JS with OpenFreeMap tiles, Recharts, i18next, Firebase Web SDK, Google Sans Flex, Google Sans Code, and IBM Plex Sans Arabic.
+- Client: React 19, Vite, React Router, Mantine UI, GSAP with ScrollTrigger, MapLibre GL JS with OpenFreeMap tiles, Recharts, i18next, Firebase Web SDK, Google Sans Flex, Google Sans Code, and IBM Plex Sans Arabic.
 - Data and identity: Firebase Auth, Firestore, and Cloud Storage, with local Firebase Emulators for development.
 - Input protection: built-in image captcha generated and verified server-side, with one-time tokens and expiry.
 - Server: Node.js ESM, Express, Zod validation, Helmet, CORS, express-rate-limit, multer, sharp, Firebase Admin SDK.
@@ -148,14 +148,14 @@ Package scripts:
 - `/` is the landing page with a minimal wordmark curtain, large editorial hero, animated text ticker, scroll-driven statement, live registry totals from `/api/public/stats` (People compensated and Undergoing compensations), a four-step process, QR verification section, and footer.
 - The header stays hidden while scrolling down and slides back in when scrolling up. On small screens the hamburger opens a full-screen menu that slides down from the top with staggered navigation links, language options, the theme toggle, and account actions.
 - `/about` explains the mission, verification steps, and terms.
-- `/faq` has searchable FAQ groups and a contact form protected by the image captcha and rate limiting. Messages are stored in `contactMessages` and audited.
+- `/faq` has searchable FAQ groups and a contact form protected by the image captcha and rate limiting. Messages are stored in `contactMessages`, audited, and create a notification for every active employee and super admin account.
 - `/verify` and `/verify/:claimCode` verify a claim code and show masked public metadata only: status, wilaya, commune, dates, and a masked amount. No names, contact details, descriptions, or photos are exposed.
 
 ### Authentication
 
 - `/signin`, `/signup`, `/forgot-password`, and `/verify-email` cover the account flow.
 - Sign-up and sign-in go through the Express API, which verifies the image captcha, enforces validation and rate limits, and returns a Firebase custom token. The client signs in with `signInWithCustomToken`.
-- `GET /api/public/captcha` returns a distorted PNG code plus a one-time challenge id. The client sends `id:answer`; the server accepts each challenge once within five minutes.
+- `GET /api/public/captcha` returns a distorted PNG code drawn from vector blocks with no font dependency, plus a signed challenge id. The client sends `id:answer`; the server checks the signature and the five-minute expiry.
 - Verification delivery is environment-aware. With the local Auth emulator no real email can be delivered, so sign-up and `GET /api/auth/verification-link` return an emulator verification link and `POST /api/auth/resend-verification` prepares a new one. The verify-email page shows that link in a local-development box. With hosted Firebase the server sends the verification email through Identity Toolkit (`sendOobCode`), and resend calls the same route.
 - Citizens declare their date of birth and must be 18 or older. The server enforces the same rule.
 - New accounts receive the `citizen` role in custom claims and in Firestore. Employee accounts are created only by a super admin.
@@ -224,7 +224,7 @@ All responses are JSON unless a photo is requested. Errors use one envelope with
 - Locales live in `client/src/i18n/locales/en.js`, `fr.js`, and `ar.js` with matching key sets.
 - The selected language is stored in the browser, all three languages are available from the header and mobile drawer, and Arabic sets `dir="rtl"` and mirrors drawers, controls, and directional arrows.
 - The default light theme uses background `#FFFFFF`, text `#000000`, and fire orange accent `#FF5A1F`. The dark theme uses `#000000` background, `#FFFFFF` text, and a slightly brighter fire orange. `ThemeToggle` syncs the `data-theme` attribute, `color-scheme`, Mantine's color scheme, and `localStorage`.
-- Lenis drives smooth scrolling and is synchronized with GSAP ScrollTrigger, page transitions, hash links, and scroll restoration. The intro curtain, hero line reveals, word-by-word heading reveals, scrub statement, stats, steps, verification band, and a full-page upward slide curtain on page changes animate on screen. Reduced-motion preferences disable the animations, and the layout keeps a stable scrollbar gutter.
+- Scrolling is native, so dragging the scrollbar stays stable while GSAP ScrollTrigger drives the motion. Page transitions, hash links, scroll restoration, the intro curtain, hero line reveals, scrub statement, stats, steps, verification band, and the full-page slide curtain on route changes animate on screen. Reduced-motion preferences disable the animations.
 - The map uses the accurate Natural Earth Algeria outline with a small border tolerance so coastal and border communes are accepted, and every map view fills and outlines the whole country in fire orange.
 - Page titles are simply `Indemnity`. The logo is a pure wordmark, the landing page has no background canvas, and the footer has no oversized wordmark.
 - Amounts, counters, dates, coordinates, and tables use tabular numerals.
@@ -273,10 +273,11 @@ To run against a different hosted Firebase project:
 
 Current hosted project status (`indemnity-2ab82`):
 
-- Firestore database `(default)` exists in `europe-west9` (Paris) in production mode with the closed `firestore.rules`.
+- Production URL: `https://indemnity-mu.vercel.app`, built with Vercel Services (`client` as the Vite frontend and `server` as the Express API).
+- Firestore database `(default)` exists in `europe-west9` (Paris) in production mode with the closed `firestore.rules`; `firestore.indexes.json` is deployed.
 - Email/Password is enabled in Firebase Authentication, and the Web app config is in `client/.env`.
 - A Firebase Admin service account key is stored base64-encoded in `server/.env` as `FIREBASE_SERVICE_ACCOUNT`.
-- Hosted data is seeded: 9 demo accounts and 64 claims across the `users`, `usernames`, `claims`, `claimCodes`, `notifications`, `auditLogs`, and `contactMessages` collections.
+- Hosted data is reset to accounts only: Firestore keeps the `users` and `usernames` collections, while claims, claim codes, notifications, audit logs, contact messages, and other operational collections are empty.
 - Firebase Storage is not enabled because the Spark plan requires Blaze. Claim photos fall back to compressed WebP chunks in the `claimPhotoChunks` Firestore collection; upload, download, and cleanup were tested against the hosted project.
 - The Windows clock must match real UTC time. If it drifts by hours, firebase-admin fails with `invalid_grant: Invalid JWT ... Check your iat and exp values`; sync Windows time before starting the API.
 - Captcha challenges are stateless HMAC tokens (no in-memory store), so they survive API restarts and multiple instances. The server dev script watches only `src/` to avoid restarts from `node_modules` changes.

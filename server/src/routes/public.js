@@ -48,7 +48,8 @@ router.post('/contact', contactLimiter, optionalAuthenticate, validate(contactSc
     throw new AppError(400, 'VALIDATION_ERROR', 'Check the highlighted fields', missing);
   }
   await verifyCaptcha(input.captchaToken);
-  await db.collection('contactMessages').add({
+  const contactRef = db.collection('contactMessages').doc();
+  await contactRef.set({
     name,
     email,
     subject: input.subject,
@@ -59,6 +60,31 @@ router.post('/contact', contactLimiter, optionalAuthenticate, validate(contactSc
     ip: req.ip || '',
     userAgent: req.get('user-agent') || ''
   });
+  const staffSnap = await db.collection('users')
+    .where('role', 'in', ['employee', 'super_admin'])
+    .get();
+  if (!staffSnap.empty) {
+    const batch = db.batch();
+    staffSnap.forEach((staffDoc) => {
+      if (staffDoc.data().disabled === true) {
+        return;
+      }
+      batch.set(db.collection('notifications').doc(), {
+        userId: staffDoc.id,
+        type: 'contact_message',
+        data: {
+          name,
+          email,
+          subject: input.subject,
+          message: input.message.slice(0, 300),
+          contactId: contactRef.id
+        },
+        read: false,
+        createdAt: FieldValue.serverTimestamp()
+      });
+    });
+    await batch.commit();
+  }
   await writeAudit({
     actor: user ? { uid: user.uid, email, role: user.role } : { uid: 'guest', email, role: 'guest' },
     action: 'contact.submitted',

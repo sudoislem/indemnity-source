@@ -7,7 +7,6 @@ import gsap from 'gsap';
 import '@mantine/core/styles.css';
 import '@mantine/notifications/styles.css';
 import 'maplibre-gl/dist/maplibre-gl.css';
-import 'lenis/dist/lenis.css';
 import './i18n/index';
 import './styles.css';
 import './redesign.css';

@@ -143,7 +143,7 @@ export default function StaffClaimsMap({ data, language = 'en', onSelect }) {
           source: 'claims',
           filter: ['has', 'point_count'],
           paint: {
-            'circle-color': '#FF5A1F',
+            'circle-color': '#FE5A1E',
             'circle-opacity': 0.94,
             'circle-radius': ['step', ['get', 'point_count'], 16, 10, 22, 40, 30],
             'circle-stroke-width': 2,
@@ -171,9 +171,9 @@ export default function StaffClaimsMap({ data, language = 'en', onSelect }) {
             'circle-color': [
               'match',
               ['get', 'status'],
-              'queued', '#FF5A1F',
-              'resolved', '#16A34A',
-              'refused', '#E84A10',
+              'queued', '#FE5A1E',
+              'resolved', '#FF9A66',
+              'refused', '#8F2808',
               '#6B7280'
             ],
             'circle-radius': 6.5,
@@ -277,5 +277,5 @@ export default function StaffClaimsMap({ data, language = 'en', onSelect }) {
     }
   }, [data]);
 
-  return <div ref={containerRef} className="marker-map staff-map" data-lenis-prevent role="application" aria-label="Algeria claims map" />;
+  return <div ref={containerRef} className="marker-map staff-map" role="application" aria-label="Algeria claims map" />;
 }

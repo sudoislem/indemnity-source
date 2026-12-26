@@ -1,64 +1,41 @@
 import { useEffect, useRef, useState } from 'react';
 import { motion } from 'motion/react';
 import type { Variants } from 'motion/react';
+import logoUrl from '../assets/logo.png';
 
-const LETTERS = 'Indemnity'.split('');
 const EASE_OUT: [number, number, number, number] = [0.16, 1, 0.3, 1];
 const EASE_IN: [number, number, number, number] = [0.7, 0, 0.84, 0];
 const EASE_IN_OUT: [number, number, number, number] = [0.76, 0, 0.24, 1];
 
 type IntroPhase = 'hidden' | 'letters' | 'exit';
 
-const letterVariants: Variants = {
-  hidden: { y: '0.72em', opacity: 0, rotate: 5, filter: 'blur(14px)' },
-  letters: (index: number) => ({
-    y: 0,
-    opacity: 1,
-    rotate: 0,
-    filter: 'blur(0px)',
-    transition: {
-      delay: 0.12 + index * 0.055,
-      duration: 0.95,
-      ease: EASE_OUT
-    }
-  }),
-  exit: (index: number) => ({
-    y: '-0.3em',
-    opacity: 0,
-    filter: 'blur(8px)',
-    transition: {
-      delay: index * 0.018,
-      duration: 0.42,
-      ease: EASE_IN
-    }
-  })
-};
-
-const lineVariants: Variants = {
-  hidden: { scaleX: 0, opacity: 0 },
+const logoVariants: Variants = {
+  hidden: { opacity: 0, y: 18, scale: 0.88 },
   letters: {
-    scaleX: 1,
     opacity: 1,
-    transition: { delay: 0.42, duration: 1.05, ease: EASE_OUT }
+    y: 0,
+    scale: 1,
+    transition: { duration: 0.95, ease: EASE_OUT }
   },
   exit: {
-    scaleX: 1,
     opacity: 0,
-    transition: { duration: 0.24, ease: EASE_IN }
+    y: -12,
+    scale: 1.06,
+    transition: { duration: 0.48, ease: EASE_IN }
   }
 };
 
-const glowVariants: Variants = {
-  hidden: { opacity: 0, scale: 0.7 },
+const wordVariants: Variants = {
+  hidden: { opacity: 0, y: 12 },
   letters: {
     opacity: 1,
-    scale: 1,
-    transition: { duration: 1.2, ease: EASE_OUT }
+    y: 0,
+    transition: { delay: 0.22, duration: 0.7, ease: EASE_OUT }
   },
   exit: {
-    opacity: 0.35,
-    scale: 1.15,
-    transition: { duration: 0.7, ease: EASE_IN_OUT }
+    opacity: 0,
+    y: -8,
+    transition: { duration: 0.3, ease: EASE_IN }
   }
 };
 
@@ -102,7 +79,7 @@ export default function IntroCurtain({ onReveal, onComplete }: IntroCurtainProps
         }
         setPhase('exit');
         revealRef.current?.();
-      }, 1850));
+      }, 1750));
     };
 
     const ready = document.fonts?.ready;
@@ -150,23 +127,19 @@ export default function IntroCurtain({ onReveal, onComplete }: IntroCurtainProps
         }
       }}
     >
-      <motion.div className="intro-glow" aria-hidden="true" variants={glowVariants} initial="hidden" animate={phase} />
       <div className="intro-inner">
-        <div className="intro-word" dir="ltr">
-          {LETTERS.map((letter, index) => (
-            <motion.span
-              key={`${letter}-${index}`}
-              className="intro-letter"
-              custom={index}
-              variants={letterVariants}
-              initial="hidden"
-              animate={phase}
-            >
-              {letter}
-            </motion.span>
-          ))}
-        </div>
-        <motion.div className="intro-line" aria-hidden="true" variants={lineVariants} initial="hidden" animate={phase} />
+        <motion.img
+          className="intro-logo"
+          src={logoUrl}
+          alt=""
+          draggable={false}
+          variants={logoVariants}
+          initial="hidden"
+          animate={phase}
+        />
+        <motion.div className="intro-word" dir="ltr" variants={wordVariants} initial="hidden" animate={phase}>
+          Indemnity
+        </motion.div>
       </div>
     </motion.div>
   );

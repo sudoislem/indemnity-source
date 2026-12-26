@@ -332,7 +332,7 @@ export default function ClaimForm({ mode = 'new', claim = null }) {
       setSavedAt(null);
       setDirty(false);
       notifications.show({
-        color: isEdit ? 'green' : 'indemnity',
+        color: 'indemnity',
         title: isEdit ? t('claim.updatedTitle') : t('claim.submittedTitle'),
         message: isEdit ? t('claim.updatedText') : t('claim.submittedText', { code: data.claim.claimCode }),
         autoClose: 7000

@@ -10,7 +10,7 @@
   --accent: #FF5A1F;
   --accent-strong: #E84A10;
   --on-accent: #000000;
-  --green: #15803D;
+  --green: #FE5A1E;
   --red: #FF5A1F;
   --header-bg: #FFFFFF;
   --shadow: rgba(0, 0, 0, 0.08);
@@ -34,7 +34,7 @@
   --accent: #FF6A33;
   --accent-strong: #FF8A5C;
   --on-accent: #000000;
-  --green: #4ADE80;
+  --green: #FE5A1E;
   --red: #FF6A33;
   --header-bg: #000000;
   --shadow: rgba(0, 0, 0, 0.4);
@@ -677,11 +677,7 @@ h1, h2, h3, h4, h5, h6, p {
 }
 
 .hero-glow {
-  position: absolute;
-  inset: 0;
-  background: radial-gradient(ellipse 56% 46% at 50% 46%, color-mix(in srgb, var(--accent) 12%, transparent), transparent 70%);
-  pointer-events: none;
-  z-index: 0;
+  display: none;
 }
 
 .particle-field {
@@ -961,7 +957,7 @@ h1, h2, h3, h4, h5, h6, p {
 .verify-band {
   border-top: 1px solid var(--border);
   padding-block: clamp(80px, 13vh, 160px);
-  background: radial-gradient(ellipse 42% 85% at 88% 50%, color-mix(in srgb, var(--accent) 9%, transparent), transparent 70%);
+  background: none;
 }
 
 .verify-inner {
@@ -1109,10 +1105,7 @@ h1, h2, h3, h4, h5, h6, p {
 }
 
 .intro-glow {
-  position: absolute;
-  inset: 0;
-  background: radial-gradient(ellipse 50% 36% at 50% 50%, color-mix(in srgb, var(--accent) 14%, transparent), transparent 70%);
-  pointer-events: none;
+  display: none;
 }
 
 .intro-inner {
@@ -1126,11 +1119,7 @@ h1, h2, h3, h4, h5, h6, p {
 }
 
 .intro-line {
-  width: min(220px, 30vw);
-  height: 1px;
-  background: var(--accent);
-  box-shadow: 0 0 24px color-mix(in srgb, var(--accent) 70%, transparent);
-  transform-origin: center;
+  display: none;
 }
 
 .intro-word {
@@ -1169,7 +1158,7 @@ h1, h2, h3, h4, h5, h6, p {
 .subpage-hero {
   padding-block: clamp(76px, 11vw, 140px) clamp(44px, 6vw, 80px);
   border-bottom: 1px solid var(--border);
-  background: radial-gradient(ellipse 44% 70% at 92% 8%, color-mix(in srgb, var(--accent) 8%, transparent), transparent 70%);
+  background: var(--bg);
 }
 
 .subpage-hero-compact {
@@ -1342,7 +1331,7 @@ h1, h2, h3, h4, h5, h6, p {
 .about-cta {
   padding-block: clamp(64px, 8.5vw, 110px);
   border-top: 1px solid var(--border);
-  background: radial-gradient(ellipse 48% 90% at 88% 50%, color-mix(in srgb, var(--accent) 9%, transparent), transparent 70%);
+  background: var(--bg);
 }
 
 .about-cta-inner {
@@ -1716,10 +1705,7 @@ h1, h2, h3, h4, h5, h6, p {
 }
 
 .auth-backdrop {
-  position: absolute;
-  inset: 0;
-  background: radial-gradient(ellipse 46% 38% at 50% 0%, color-mix(in srgb, var(--accent) 10%, transparent), transparent 70%);
-  pointer-events: none;
+  display: none;
 }
 
 .auth-header {
@@ -3111,10 +3097,10 @@ h1, h2, h3, h4, h5, h6, p {
   flex: none;
 }
 
-.modal-icon-green {
-  background: color-mix(in srgb, var(--green) 10%, transparent);
-  color: var(--green);
-  border: 1px solid color-mix(in srgb, var(--green) 25%, transparent);
+.modal-icon-accent {
+  background: color-mix(in srgb, var(--accent) 10%, transparent);
+  color: var(--accent);
+  border: 1px solid color-mix(in srgb, var(--accent) 25%, transparent);
 }
 
 .modal-icon-red {
@@ -3187,15 +3173,15 @@ h1, h2, h3, h4, h5, h6, p {
 }
 
 .legend-dot.dot-queued {
-  background: var(--accent);
+  background: #FE5A1E;
 }
 
 .legend-dot.dot-resolved {
-  background: var(--green);
+  background: #FF9A66;
 }
 
 .legend-dot.dot-refused {
-  background: var(--red);
+  background: #8F2808;
 }
 
 .map-count {

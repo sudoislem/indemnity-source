@@ -9,7 +9,7 @@ import {
 import { Loader } from '@mantine/core';
 import { useTranslation } from 'react-i18next';
 import { useAuth } from './context/AuthContext';
-import { scrollToHash, scrollToTop } from './lib/lenis';
+import { scrollToHash, scrollToTop } from './lib/scroll';
 import SiteHeader from './components/SiteHeader';
 import SiteFooter from './components/SiteFooter';
 import AppHeader from './components/AppHeader';
@@ -52,7 +52,7 @@ function ScrollManager() {
       }, 160);
       return () => window.clearTimeout(timer);
     }
-    scrollToTop(true);
+    scrollToTop();
     return undefined;
   }, [pathname, hash]);
   return null;
@@ -122,8 +122,7 @@ function StaffLayout() {
     { to: '/staff/claims', label: t('nav.claims'), end: true },
     { to: '/staff/map', label: t('nav.map'), end: true },
     { to: '/staff/dashboard', label: t('nav.dashboard'), end: true },
-    { to: '/staff/citizens', label: t('nav.citizens'), end: true },
-    { to: '/staff/settings', label: t('nav.settings'), end: true }
+    { to: '/staff/citizens', label: t('nav.citizens'), end: true }
   ];
   if (role === 'super_admin') {
     links.push(
@@ -131,6 +130,7 @@ function StaffLayout() {
       { to: '/staff/audit', label: t('nav.audit'), end: true }
     );
   }
+  links.push({ to: '/staff/settings', label: t('nav.settings'), end: true });
   return (
     <div className="app-shell">
       <SkipLink />

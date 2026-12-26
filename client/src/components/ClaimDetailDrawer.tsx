@@ -106,7 +106,7 @@ export default function ClaimDetailDrawer({ claimId, opened, onClose, onChanged,
     try {
       const data = await api.post(`/api/staff/claims/${claim.id}/resolve`, { note: '' });
       setResolveOpen(false);
-      notifications.show({ color: 'green', message: t('staff.resolvedDone'), autoClose: 5000 });
+      notifications.show({ color: 'indemnity', message: t('staff.resolvedDone'), autoClose: 5000 });
       refreshAfterAction(data.claim);
     } catch (err) {
       setActionError(t(errorMessageKey(err)));
@@ -240,7 +240,7 @@ export default function ClaimDetailDrawer({ claimId, opened, onClose, onChanged,
             {claim.status === 'queued' ? (
               <div className="staff-decision-bar">
                 <Button
-                  color="green"
+                  color="indemnity"
                   leftSection={<IconCheck size={17} aria-hidden="true" />}
                   onClick={() => {
                     setActionError('');
@@ -448,12 +448,12 @@ export default function ClaimDetailDrawer({ claimId, opened, onClose, onChanged,
       <Modal opened={resolveOpen} onClose={() => setResolveOpen(false)} title={t('staff.resolveConfirmTitle')} size="md">
         <div className="modal-body-stack">
           <div className="modal-icon-row">
-            <span className="modal-icon modal-icon-green" aria-hidden="true"><IconCheck size={24} stroke={1.6} /></span>
+            <span className="modal-icon modal-icon-accent" aria-hidden="true"><IconCheck size={24} stroke={1.6} /></span>
             <p>{t('staff.resolveConfirmText', { amount: formatDzd(claim?.requestedAmount || 0, language, dzdLabel) })}</p>
           </div>
           <div className="modal-actions">
             <Button variant="subtle" color="gray" onClick={() => setResolveOpen(false)}>{t('common.cancel')}</Button>
-            <Button color="green" onClick={resolveClaim} loading={busy === 'resolve'}>{t('staff.resolveConfirm')}</Button>
+            <Button color="indemnity" onClick={resolveClaim} loading={busy === 'resolve'}>{t('staff.resolveConfirm')}</Button>
           </div>
         </div>
       </Modal>

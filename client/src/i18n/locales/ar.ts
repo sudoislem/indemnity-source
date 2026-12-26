@@ -275,7 +275,7 @@ export default {
     captchaPlaceholder: 'أدخل الرمز',
     accountDisabled: 'هذا الحساب موقوف. تواصل مع فريق المنصة.',
     ageHint: 'يجب أن يكون عمرك 18 سنة أو أكثر.',
-    adultConfirm: 'أقر بأن عمري 18 سنة أو أكثر.',
+    adultConfirm: 'أقر بأن عمري 18 سنة أو أكثر، وأنني لا أستخدم عمراً أو تاريخ ميلاد مزيفاً.',
     termsPrefix: 'قرأت وأوافق على ',
     termsLink: 'الشروط والأحكام',
     signOut: 'تسجيل الخروج'
@@ -550,6 +550,7 @@ export default {
     statusRefused: 'تم رفض الطلب {{code}}. السبب: {{reason}}',
     statusQueued: 'أعيد الطلب {{code}} إلى قائمة الانتظار للمراجعة.',
     claimNote: 'ملاحظة جديدة على {{code}}: {{note}}',
+    contactMessage: 'رسالة تواصل جديدة من {{name}} · {{subject}}: {{message}}',
     fallback: 'هناك تحديث على الطلب {{code}}.'
   },
   receipt: {

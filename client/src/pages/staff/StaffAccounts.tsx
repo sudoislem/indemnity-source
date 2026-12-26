@@ -219,7 +219,7 @@ export default function StaffAccounts({ mode = 'citizens' }) {
       }
       await api.post(basePath, payload);
       setCreateOpen(false);
-      notifications.show({ color: 'green', message: t('staff.created'), autoClose: 4000 });
+      notifications.show({ color: 'indemnity', message: t('staff.created'), autoClose: 4000 });
       reload();
     } catch (err) {
       setCreateBanner(t(errorMessageKey(err)));
@@ -268,7 +268,7 @@ export default function StaffAccounts({ mode = 'citizens' }) {
       });
       setItems((current) => current.map((item) => (item.uid === editTarget.uid ? data.account : item)));
       setEditTarget(null);
-      notifications.show({ color: 'green', message: t('staff.updated'), autoClose: 4000 });
+      notifications.show({ color: 'indemnity', message: t('staff.updated'), autoClose: 4000 });
     } catch (err) {
       setEditBanner(t(errorMessageKey(err)));
       if (err.code === 'VALIDATION_ERROR' && err.details) {
@@ -292,7 +292,7 @@ export default function StaffAccounts({ mode = 'citizens' }) {
       const data = await api.post(`${basePath}/${account.uid}/${action}`, {});
       setItems((current) => current.map((item) => (item.uid === account.uid ? data.account : item)));
       notifications.show({
-        color: account.disabled ? 'green' : 'orange',
+        color: account.disabled ? 'indemnity' : 'orange',
         message: account.disabled ? t('staff.enabledDone') : t('staff.disabledDone'),
         autoClose: 4000
       });
@@ -333,7 +333,7 @@ export default function StaffAccounts({ mode = 'citizens' }) {
     setResetBanner('');
     try {
       await api.post(`${basePath}/${resetAccount.uid}/set-password`, { password: resetPassword });
-      notifications.show({ color: 'green', message: t('staff.passwordUpdated'), autoClose: 4000 });
+      notifications.show({ color: 'indemnity', message: t('staff.passwordUpdated'), autoClose: 4000 });
       setResetBusy(false);
       setTimeout(() => setResetAccount(null), 0);
       reload();
@@ -369,7 +369,7 @@ export default function StaffAccounts({ mode = 'citizens' }) {
     try {
       await api.delete(`${basePath}/${deleteTarget.uid}`);
       setDeleteTarget(null);
-      notifications.show({ color: 'green', message: t('staff.deletedDone'), autoClose: 4000 });
+      notifications.show({ color: 'indemnity', message: t('staff.deletedDone'), autoClose: 4000 });
       if (items.length === 1 && page > 1) {
         setPage((value) => value - 1);
       } else {
@@ -498,7 +498,7 @@ export default function StaffAccounts({ mode = 'citizens' }) {
                         <Button
                           size="compact-xs"
                           variant="default"
-                          color={account.disabled ? 'green' : 'orange'}
+                          color={account.disabled ? 'indemnity' : 'orange'}
                           leftSection={account.disabled ? <IconUserCheck size={13} aria-hidden="true" /> : <IconUserOff size={13} aria-hidden="true" />}
                           loading={rowBusy === account.uid}
                           onClick={() => toggleDisabled(account)}
@@ -723,7 +723,7 @@ export default function StaffAccounts({ mode = 'citizens' }) {
             ) : (
               <>
                 <div className="modal-icon-row">
-                  <span className="modal-icon modal-icon-green" aria-hidden="true"><IconCheck size={22} stroke={1.6} /></span>
+                  <span className="modal-icon modal-icon-accent" aria-hidden="true"><IconCheck size={22} stroke={1.6} /></span>
                   <p>{t('staff.resetSent', { email: resetInfo?.email || resetAccount.email })}</p>
                 </div>
                 {resetInfo?.resetLink ? (

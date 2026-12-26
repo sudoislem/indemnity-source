@@ -275,7 +275,7 @@ export default {
     captchaPlaceholder: "Saisissez le code",
     accountDisabled: "Ce compte est désactivé. Contactez l’équipe de la plateforme.",
     ageHint: "Vous devez avoir 18 ans ou plus.",
-    adultConfirm: "Je certifie avoir 18 ans ou plus.",
+    adultConfirm: "Je certifie avoir 18 ans ou plus et ne pas utiliser un faux âge ni une fausse date de naissance.",
     termsPrefix: "J’ai lu et j’accepte les ",
     termsLink: "Conditions générales",
     signOut: "Se déconnecter"
@@ -550,6 +550,7 @@ export default {
     statusRefused: "La demande {{code}} a été refusée. Motif : {{reason}}",
     statusQueued: "La demande {{code}} est de nouveau en attente d’examen.",
     claimNote: "Nouvelle note sur {{code}} : {{note}}",
+    contactMessage: "Nouveau message de contact de {{name}} · {{subject}} : {{message}}",
     fallback: "Il y a une mise à jour sur la demande {{code}}."
   },
   receipt: {

@@ -154,7 +154,7 @@ export default function VerifyEmail() {
         </div>
       ) : null}
       {message ? (
-        <Alert color="green" variant="light" icon={<IconCircleCheck size={18} aria-hidden="true" />} role="status">
+        <Alert color="indemnity" variant="light" icon={<IconCircleCheck size={18} aria-hidden="true" />} role="status">
           {message}
         </Alert>
       ) : null}

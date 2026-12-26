@@ -169,5 +169,5 @@ export default function AlgeriaMarkerMap({ value, onChange, onOutside, language 
     });
   }, [focusToken]);
 
-  return <div ref={containerRef} className="marker-map" data-lenis-prevent role="application" aria-label="Algeria map" />;
+  return <div ref={containerRef} className="marker-map" role="application" aria-label="Algeria map" />;
 }
