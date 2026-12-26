@@ -71,20 +71,6 @@ Local URLs:
 - API health check: `http://127.0.0.1:5050/api/health`
 - Emulator UI: `http://127.0.0.1:4000`
 
-## Demo accounts
-
-The seed creates 9 accounts: one super admin, one employee, and seven citizens.
-
-| Role | Email | Password |
-| --- | --- | --- |
-| Super admin | `admin@indemnity.dz` | `Admin#2026` |
-| Employee | `employee@indemnity.dz` | `Employee#2026` |
-| Citizen | `citizen@indemnity.dz` | `Citizen#2026` |
-
-Additional seeded citizens use `Citizen#2026`: `yacine@indemnity.dz`, `lila@indemnity.dz`, `mourad@indemnity.dz`, `samira@indemnity.dz`, `walid@indemnity.dz`, and `naima@indemnity.dz`.
-
-The seed also creates 64 claims across 17 wilayas: 15 queued, 33 resolved, and 16 refused, plus history entries, internal and citizen-visible notes, notifications, audit logs, claim codes, and two contact messages.
-
 ## Environment variables
 
 Server variables in `server/.env`:
