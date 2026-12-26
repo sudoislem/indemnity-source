@@ -12,7 +12,7 @@ import {
   listMyClaims,
   updateClaim
 } from '../services/claims.js';
-import { listNotifications, markAllNotificationsRead, markNotificationRead } from '../services/notifications.js';
+import { clearContactNotification, listNotifications, markAllNotificationsRead, markNotificationRead } from '../services/notifications.js';
 
 const router = Router();
 const upload = multer({
@@ -98,6 +98,9 @@ notificationsRouter.patch('/:notificationId/read', asyncHandler(async (req, res)
 }));
 notificationsRouter.post('/read-all', asyncHandler(async (req, res) => {
   res.json(await markAllNotificationsRead(req.user));
+}));
+notificationsRouter.post('/:notificationId/responded', requireRole('employee', 'super_admin'), asyncHandler(async (req, res) => {
+  res.json(await clearContactNotification(req.user, req.params.notificationId, req));
 }));
 
 export default router;
