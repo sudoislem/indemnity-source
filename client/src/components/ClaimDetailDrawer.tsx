@@ -14,7 +14,7 @@ import StatusBadge from './StatusBadge';
 import SecureImage from './SecureImage';
 import EmptyState from './EmptyState';
 import { api, errorMessageKey } from '../lib/api';
-import { formatCoordinates, formatDate, formatDateTime, formatDzd, localizedName } from '../lib/format';
+import { formatCoordinates, formatDate, formatDateTime, formatDzd, formatNumber, localizedName } from '../lib/format';
 
 const HISTORY_KEYS = {
   submitted: 'historySubmitted',
@@ -282,11 +282,11 @@ export default function ClaimDetailDrawer({ claimId, opened, onClose, onChanged,
                 </div>
                 <div>
                   <span className="detail-label">{t('staff.location')}</span>
-                  <span>{localizedName(claim.wilaya, language)} · {localizedName(claim.commune, language)}</span>
+                  <span>{localizedName(claim.wilaya, language)} Â· {localizedName(claim.commune, language)}</span>
                 </div>
                 <div>
                   <span className="detail-label">{t('claim.coordinates')}</span>
-                  <span className="mono tnum">{claim.location ? formatCoordinates(claim.location) : '—'}</span>
+                  <span className="mono tnum">{claim.location ? formatCoordinates(claim.location) : 'â€”'}</span>
                 </div>
                 <div>
                   <span className="detail-label">{t('portal.submitted')}</span>
@@ -294,7 +294,7 @@ export default function ClaimDetailDrawer({ claimId, opened, onClose, onChanged,
                 </div>
                 <div>
                   <span className="detail-label">{t('verify.decided')}</span>
-                  <span className="tnum">{claim.decidedAt || claim.resolvedAt ? formatDate(claim.decidedAt || claim.resolvedAt, language) : '—'}</span>
+                  <span className="tnum">{claim.decidedAt || claim.resolvedAt ? formatDate(claim.decidedAt || claim.resolvedAt, language) : 'â€”'}</span>
                 </div>
                 <div>
                   <span className="detail-label">{t('portal.appealCount')}</span>
@@ -335,9 +335,9 @@ export default function ClaimDetailDrawer({ claimId, opened, onClose, onChanged,
                       </span>
                       <span className="cluster-meta mono tnum">
                         {warning.distanceKm !== null ? t('staff.distanceKm', { value: warning.distanceKm }) : ''}
-                        {warning.distanceKm !== null ? ' · ' : ''}
+                        {warning.distanceKm !== null ? ' Â· ' : ''}
                         {t('staff.hoursApart', { value: warning.hoursApart })}
-                        {' · '}
+                        {' Â· '}
                         {t('staff.similarityLabel', { value: warning.similarity })}
                       </span>
                       <span className="cluster-open">{t('staff.openClaim')}</span>
@@ -378,7 +378,7 @@ export default function ClaimDetailDrawer({ claimId, opened, onClose, onChanged,
                         {note.visibility === 'citizen' ? t('staff.visibleNotes') : t('staff.internalNotes')}
                       </span>
                       <p>{note.text}</p>
-                      <span className="note-meta">{note.authorName} · {formatDateTime(note.createdAt, language)}</span>
+                      <span className="note-meta">{note.authorName} Â· {formatDateTime(note.createdAt, language)}</span>
                     </div>
                   ))}
                 </div>
@@ -433,7 +433,7 @@ export default function ClaimDetailDrawer({ claimId, opened, onClose, onChanged,
                       {entry.reason ? <p>{entry.reason}</p> : null}
                       {entry.actorName ? (
                         <span className="timeline-actor">
-                          {t('portal.by')} {entry.actorName} · {t(`roles.${entry.actorRole}`) || entry.actorRole}
+                          {t('portal.by')} {entry.actorName} Â· {t(`roles.${entry.actorRole}`) || entry.actorRole}
                         </span>
                       ) : null}
                     </div>
@@ -449,7 +449,7 @@ export default function ClaimDetailDrawer({ claimId, opened, onClose, onChanged,
         <div className="modal-body-stack">
           <div className="modal-icon-row">
             <span className="modal-icon modal-icon-accent" aria-hidden="true"><IconCheck size={24} stroke={1.6} /></span>
-            <p>{t('staff.resolveConfirmText', { amount: formatDzd(claim?.requestedAmount || 0, language, dzdLabel) })}</p>
+            <p>{t('staff.resolveConfirmText', { amount: formatNumber(claim?.requestedAmount || 0, language) })}</p>
           </div>
           <div className="modal-actions">
             <Button variant="subtle" color="gray" onClick={() => setResolveOpen(false)}>{t('common.cancel')}</Button>
@@ -493,7 +493,7 @@ export default function ClaimDetailDrawer({ claimId, opened, onClose, onChanged,
             <SecureImage path={lightboxPhoto.url} alt={t('staff.photos')} className="lightbox-image" />
             <div className="lightbox-meta mono tnum">
               <IconPhoto size={15} aria-hidden="true" />
-              {lightboxPhoto.width} × {lightboxPhoto.height}
+              {lightboxPhoto.width} Ã— {lightboxPhoto.height}
             </div>
           </div>
         ) : null}
