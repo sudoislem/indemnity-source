@@ -7,6 +7,7 @@ import { useTranslation } from 'react-i18next';
 import { api, errorMessageKey } from '../../lib/api';
 import { formatDate, formatDzd, localizedName } from '../../lib/format';
 import { verificationUrl } from '../../components/QrModal';
+import logoUrl from '../../assets/logo.png';
 
 export default function Receipt() {
   const { t, i18n } = useTranslation();
@@ -111,10 +112,7 @@ export default function Receipt() {
       <article className="receipt-sheet" aria-label={t('receipt.title')}>
         <header className="receipt-header">
           <div className="receipt-brand">
-            <svg viewBox="0 0 24 24" className="receipt-logo" aria-hidden="true">
-              <path d="M12 2.4 21.2 12 12 21.6 2.8 12 12 2.4Z" fill="none" stroke="currentColor" strokeWidth="1.5" />
-              <path d="M12 7.1 16.7 12 12 16.9 7.3 12 12 7.1Z" fill="currentColor" />
-            </svg>
+            <img src={logoUrl} alt="" className="receipt-logo" draggable={false} />
             <div>
               <div className="receipt-brand-name">Indemnity</div>
               <div className="receipt-brand-sub">{t('receipt.subtitle')}</div>
