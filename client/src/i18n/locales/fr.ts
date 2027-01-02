@@ -722,7 +722,7 @@ export default {
   },
   notFound: {
     kicker: "Erreur 404 · Page introuvable",
-    title: "Cette page a brûlé.",
+    title: "Page introuvable.",
     text: "L’adresse n’existe pas ou la page a été déplacée. Retournez à l’accueil ou ouvrez votre portail.",
     home: "Retour à l’accueil",
     portal: "Ouvrir le portail"

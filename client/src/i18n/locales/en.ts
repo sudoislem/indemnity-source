@@ -722,7 +722,7 @@ export default {
   },
   notFound: {
     kicker: 'Error 404 · Page not found',
-    title: 'This page burned out.',
+    title: 'Page not found.',
     text: 'The address does not exist, or the page moved. Go back home or open your portal.',
     home: 'Back to home',
     portal: 'Open portal'

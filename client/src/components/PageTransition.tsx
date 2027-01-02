@@ -1,7 +1,7 @@
 import { useEffect, useLayoutEffect, useRef } from 'react';
 import type { ReactNode } from 'react';
 import { useBlocker, useLocation } from 'react-router-dom';
-import { motion, useAnimationControls, useScroll, useSpring } from 'motion/react';
+import { motion, useAnimationControls } from 'motion/react';
 import { beginPageTransition, revealPage } from '../lib/pageReveal';
 import logoUrl from '../assets/logo.png';
 
@@ -21,8 +21,6 @@ export default function PageTransition({ children, className = '' }: PageTransit
   const pendingReveal = useRef(false);
   const blockedBusy = useRef(false);
   const revealRun = useRef(0);
-  const { scrollYProgress } = useScroll();
-  const progress = useSpring(scrollYProgress, { stiffness: 150, damping: 28, mass: 0.3 });
 
   const blocker = useBlocker(
     ({ currentLocation, nextLocation }) => currentLocation.pathname !== nextLocation.pathname
@@ -127,7 +125,6 @@ export default function PageTransition({ children, className = '' }: PageTransit
           <span>Indemnity</span>
         </div>
       </motion.div>
-      <motion.div className="scroll-progress" style={{ scaleX: progress }} aria-hidden="true" />
     </>
   );
 }

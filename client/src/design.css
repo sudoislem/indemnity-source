@@ -156,21 +156,6 @@ a:hover {
   object-fit: contain;
 }
 
-.scroll-progress {
-  position: fixed;
-  inset-block-start: 0;
-  inset-inline: 0;
-  height: 2px;
-  z-index: 3900;
-  background: linear-gradient(90deg, var(--accent), #FFB38F);
-  transform-origin: 0 50%;
-  pointer-events: none;
-}
-
-[dir='rtl'] .scroll-progress {
-  transform-origin: 100% 50%;
-}
-
 .mantine-Button-root {
   font-weight: 500;
   letter-spacing: -0.005em;
@@ -503,17 +488,43 @@ a:hover {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 16px;
+  gap: 8px;
+  min-width: 0;
   padding-block: 14px;
   min-height: var(--header-h);
   border-bottom: 1px solid var(--border);
   flex: none;
 }
 
+.mobile-menu-top .logo {
+  min-width: 0;
+  flex: 0 1 auto;
+}
+
+.mobile-menu-top .logo span {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
 .mobile-menu-top-actions {
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: 4px;
+  flex: none;
+}
+
+.mobile-menu-top-actions .language-compact {
+  gap: 2px;
+}
+
+.mobile-menu-top-actions .language-compact .mantine-Button-root {
+  width: 30px;
+  min-width: 30px;
+  height: 30px;
+  padding: 0;
+  font-size: 10.5px;
 }
 
 .mobile-menu-close {
@@ -578,6 +589,7 @@ a:hover {
 .mobile-menu-label {
   flex: 1;
   min-width: 0;
+  overflow-wrap: anywhere;
 }
 
 .mobile-menu-arrow {
@@ -602,6 +614,7 @@ a:hover {
   display: flex;
   flex-direction: column;
   gap: 14px;
+  min-width: 0;
   padding-block: 18px max(22px, env(safe-area-inset-bottom));
   border-top: 1px solid var(--border);
   flex: none;
@@ -617,10 +630,12 @@ a:hover {
   display: flex;
   flex-direction: column;
   gap: 3px;
+  min-width: 0;
   padding: 12px 14px;
   margin-bottom: 0;
   border: 1px solid var(--border);
   border-radius: 14px;
+  overflow-wrap: anywhere;
 }
 
 .mobile-user-name {
@@ -1260,7 +1275,9 @@ a:hover {
     display: flex;
     flex-direction: column;
     width: 100%;
+    max-width: 100vw;
     height: 100%;
+    overflow-x: hidden;
     overflow-y: auto;
     overscroll-behavior: contain;
     -webkit-overflow-scrolling: touch;
@@ -1348,6 +1365,12 @@ a:hover {
 
 @media (max-width: 380px) {
   .mobile-menu-meta span:last-child {
+    display: none;
+  }
+}
+
+@media (max-width: 350px) {
+  .mobile-menu-top .logo span {
     display: none;
   }
 }
@@ -2841,10 +2864,6 @@ body {
 /* ------------------------------------------------------------------ */
 /* Landing polish: scroll progress, composed hero, live ledger         */
 /* ------------------------------------------------------------------ */
-
-.landing-progress {
-  display: none;
-}
 
 .landing .hero {
   min-height: calc(100vh - var(--header-h));
