@@ -110,6 +110,16 @@ export default function StaffDashboard() {
     requested: item.requestedAmount,
     disbursed: item.disbursedAmount
   }));
+  const citizenTrendChart = (data?.citizenTrend || []).map((item) => ({
+    name: formatShortMonth(item.month, language),
+    count: item.count
+  }));
+  const citizensByWilayaChart = (data?.citizensByWilaya || []).slice(0, 8).map((item) => ({
+    name: `${item.wilayaCode} · ${localizedName(item.wilaya, language)}`,
+    count: item.count
+  }));
+  const hasClaims = (data?.kpis.totalClaims || 0) > 0;
+  const hasCitizens = (data?.kpis.totalCitizens || 0) > 0;
 
   return (
     <div>
@@ -142,15 +152,18 @@ export default function StaffDashboard() {
             <div className="chart-card chart-card-wide"><Skeleton height={280} /></div>
             <div className="chart-card"><Skeleton height={260} /></div>
             <div className="chart-card"><Skeleton height={260} /></div>
+            <div className="chart-card chart-card-wide"><Skeleton height={260} /></div>
+            <div className="chart-card"><Skeleton height={260} /></div>
+            <div className="chart-card"><Skeleton height={260} /></div>
           </div>
         </div>
       ) : null}
 
-      {!loading && data && data.kpis.totalClaims === 0 ? (
+      {!loading && data && !hasClaims && !hasCitizens ? (
         <EmptyState title={t('staff.noChartData')} text={t('staff.dashboardSubtitle')} />
       ) : null}
 
-      {!loading && data && data.kpis.totalClaims > 0 ? (
+      {!loading && data && (hasClaims || hasCitizens) ? (
         <>
           <div className="kpi-grid">
             {kpiCards.map((card) => (
@@ -176,6 +189,7 @@ export default function StaffDashboard() {
             ))}
           </div>
 
+          {hasClaims ? (
           <div className="dashboard-charts">
             <div className="chart-card chart-card-wide">
               <div className="chart-head">
@@ -347,6 +361,87 @@ export default function StaffDashboard() {
               </div>
             </div>
           </div>
+          ) : (
+            <EmptyState title={t('staff.noChartData')} text={t('staff.dashboardSubtitle')} compact />
+          )}
+
+          {hasCitizens ? (
+            <div className="dashboard-charts dashboard-charts-citizens">
+              <div className="chart-card">
+                <div className="chart-head">
+                  <h2>{t('staff.chartCitizenTrend')}</h2>
+                  <div className="chart-legend">
+                    <span><i className="legend-dot dot-queued" aria-hidden="true" />{t('staff.seriesCitizenTotal')}: {formatNumber(data.kpis.totalCitizens, language)}</span>
+                  </div>
+                </div>
+                <div className="chart-box">
+                  <ResponsiveContainer width="100%" height="100%">
+                    <AreaChart data={citizenTrendChart} margin={{ top: 10, right: rtl ? 8 : 16, left: rtl ? 16 : 8, bottom: 0 }}>
+                      <defs>
+                        <linearGradient id="citizenFill" x1="0" y1="0" x2="0" y2="1">
+                          <stop offset="0%" stopColor="#FE5A1E" stopOpacity={0.3} />
+                          <stop offset="100%" stopColor="#FE5A1E" stopOpacity={0} />
+                        </linearGradient>
+                      </defs>
+                      <CartesianGrid stroke="var(--border)" strokeDasharray="3 5" vertical={false} />
+                      <XAxis dataKey="name" reversed={rtl} tick={axisTick} axisLine={false} tickLine={false} tickMargin={10} />
+                      <YAxis
+                        orientation={rtl ? 'right' : 'left'}
+                        allowDecimals={false}
+                        tick={axisTick}
+                        axisLine={false}
+                        tickLine={false}
+                        width={40}
+                      />
+                      <Tooltip
+                        contentStyle={tooltipStyle}
+                        labelStyle={{ color: 'var(--text)', fontWeight: 600, marginBottom: 4 }}
+                        formatter={(value) => [formatNumber(value, language), t('staff.seriesNewCitizens')]}
+                      />
+                      <Area
+                        type="monotone"
+                        dataKey="count"
+                        name={t('staff.seriesNewCitizens')}
+                        stroke="#FE5A1E"
+                        strokeWidth={2}
+                        fill="url(#citizenFill)"
+                        activeDot={{ r: 4 }}
+                      />
+                    </AreaChart>
+                  </ResponsiveContainer>
+                </div>
+              </div>
+
+              <div className="chart-card">
+                <div className="chart-head">
+                  <h2>{t('staff.chartCitizenWilaya')}</h2>
+                </div>
+                <div className="chart-box">
+                  <ResponsiveContainer width="100%" height="100%">
+                    <BarChart data={citizensByWilayaChart} layout="vertical" margin={{ top: 4, right: rtl ? 8 : 20, left: rtl ? 20 : 8, bottom: 4 }}>
+                      <CartesianGrid stroke="var(--border)" strokeDasharray="3 5" horizontal={false} />
+                      <XAxis type="number" reversed={rtl} allowDecimals={false} tick={axisTick} axisLine={false} tickLine={false} />
+                      <YAxis
+                        type="category"
+                        dataKey="name"
+                        orientation={rtl ? 'right' : 'left'}
+                        width={rtl ? 130 : 140}
+                        tick={axisTick}
+                        axisLine={false}
+                        tickLine={false}
+                      />
+                      <Tooltip
+                        cursor={{ fill: 'rgba(243,202,103,0.06)' }}
+                        contentStyle={tooltipStyle}
+                        formatter={(value) => [formatNumber(value, language), t('staff.seriesCitizens')]}
+                      />
+                      <Bar dataKey="count" fill="#0284C7" radius={rtl ? [6, 0, 0, 6] : [0, 6, 6, 0]} barSize={14} />
+                    </BarChart>
+                  </ResponsiveContainer>
+                </div>
+              </div>
+            </div>
+          ) : null}
         </>
       ) : null}
     </div>

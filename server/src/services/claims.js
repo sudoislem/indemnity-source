@@ -2,7 +2,7 @@ import { randomBytes } from 'node:crypto';
 import { config } from '../config.js';
 import { db, FieldValue, GeoPoint, Timestamp } from '../firebase.js';
 import { CATEGORIES, STATUSES } from '../schemas.js';
-import { getPlaceNames } from '../data/wilayas.js';
+import { getPlaceNames, wilayaByCode } from '../data/wilayas.js';
 import { AppError, paginate } from '../utils/errors.js';
 import { haversineKm, isInsideAlgeria } from '../utils/geo.js';
 import { startOfMonthKey, toIso } from '../utils/time.js';
@@ -754,6 +754,11 @@ export async function getClaimPhoto(claimId, photoId, user) {
 export async function getDashboard() {
   const snap = await db.collection('claims').orderBy('createdAt', 'desc').limit(5000).get();
   const claims = snap.docs.map((doc) => doc.data());
+  const citizensSnap = await db.collection('users')
+    .where('role', '==', 'citizen')
+    .select('createdAt', 'wilayaCode', 'wilaya')
+    .limit(5000)
+    .get();
   const byStatus = {
     queued: { status: 'queued', count: 0, requestedAmount: 0, disbursedAmount: 0 },
     resolved: { status: 'resolved', count: 0, requestedAmount: 0, disbursedAmount: 0 },
@@ -771,6 +776,31 @@ export async function getDashboard() {
     const key = startOfMonthKey(date);
     months.push(key);
     trendMap.set(key, { month: key, count: 0, requestedAmount: 0, disbursedAmount: 0 });
+  }
+  const citizenTrendMap = new Map();
+  for (const month of months) {
+    citizenTrendMap.set(month, { month, count: 0 });
+  }
+  const citizenWilayaMap = new Map();
+  let totalCitizens = 0;
+  for (const doc of citizensSnap.docs) {
+    const citizen = doc.data();
+    totalCitizens += 1;
+    const joined = citizen.createdAt?.toDate ? citizen.createdAt.toDate() : new Date(citizen.createdAt);
+    const citizenTrendEntry = citizenTrendMap.get(startOfMonthKey(joined));
+    if (citizenTrendEntry) {
+      citizenTrendEntry.count += 1;
+    }
+    const wilayaCode = String(citizen.wilayaCode || '');
+    if (wilayaCode) {
+      const citizenWilayaEntry = citizenWilayaMap.get(wilayaCode) || {
+        wilayaCode,
+        wilaya: citizen.wilaya || wilayaByCode.get(wilayaCode)?.name || null,
+        count: 0
+      };
+      citizenWilayaEntry.count += 1;
+      citizenWilayaMap.set(wilayaCode, citizenWilayaEntry);
+    }
   }
   const compensated = new Set();
   let totalRequested = 0;
@@ -817,6 +847,7 @@ export async function getDashboard() {
       totalRequested,
       totalDisbursed,
       peopleCompensated: compensated.size,
+      totalCitizens,
       queuedCount: byStatus.queued.count,
       resolvedCount: byStatus.resolved.count,
       refusedCount: byStatus.refused.count,
@@ -825,7 +856,9 @@ export async function getDashboard() {
     byStatus: Object.values(byStatus),
     byCategory: [...categoryMap.values()],
     byWilaya: [...wilayaMap.values()].sort((a, b) => b.count - a.count),
-    trend: months.map((month) => trendMap.get(month))
+    trend: months.map((month) => trendMap.get(month)),
+    citizenTrend: months.map((month) => citizenTrendMap.get(month)),
+    citizensByWilaya: [...citizenWilayaMap.values()].sort((a, b) => b.count - a.count || a.wilayaCode.localeCompare(b.wilayaCode))
   };
 }
 
