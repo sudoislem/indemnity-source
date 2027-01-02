@@ -154,6 +154,7 @@ export default function StaffAudit() {
           }}
           aria-label={t('staff.dateFrom')}
           className="tnum filter-date"
+          classNames={{ input: dateFrom ? 'date-input has-value' : 'date-input' }}
         />
         <TextInput
           type="date"
@@ -165,6 +166,7 @@ export default function StaffAudit() {
           }}
           aria-label={t('staff.dateTo')}
           className="tnum filter-date"
+          classNames={{ input: dateTo ? 'date-input has-value' : 'date-input' }}
         />
         <Button variant="default" onClick={clearFilters} disabled={!hasFilters}>{t('common.clear')}</Button>
       </div>

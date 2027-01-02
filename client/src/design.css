@@ -40,6 +40,10 @@ p {
   --mantine-color-placeholder: var(--placeholder);
 }
 
+:root[data-theme][data-mantine-color-scheme] {
+  --mantine-color-placeholder: var(--placeholder);
+}
+
 :root {
   --mantine-color-error: var(--accent);
   --mantine-primary-color-filled: var(--accent);
@@ -241,8 +245,30 @@ a:hover {
   transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.3s ease;
 }
 
-.mantine-Input-input::placeholder {
+.mantine-Input-input::placeholder,
+.mantine-PasswordInput-innerInput::placeholder,
+input::placeholder,
+textarea::placeholder {
   color: var(--placeholder);
+  opacity: 1;
+}
+
+input.date-input::-webkit-datetime-edit,
+input.date-input::-webkit-datetime-edit-fields-wrapper,
+input.date-input::-webkit-datetime-edit-text,
+input.date-input::-webkit-datetime-edit-day-field,
+input.date-input::-webkit-datetime-edit-month-field,
+input.date-input::-webkit-datetime-edit-year-field {
+  color: var(--placeholder);
+}
+
+input.date-input.has-value::-webkit-datetime-edit,
+input.date-input.has-value::-webkit-datetime-edit-fields-wrapper,
+input.date-input.has-value::-webkit-datetime-edit-text,
+input.date-input.has-value::-webkit-datetime-edit-day-field,
+input.date-input.has-value::-webkit-datetime-edit-month-field,
+input.date-input.has-value::-webkit-datetime-edit-year-field {
+  color: var(--text);
 }
 
 .mantine-Input-input:hover {

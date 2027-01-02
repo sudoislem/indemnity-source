@@ -200,6 +200,7 @@ export default function SignUp() {
             max={maxDate}
             onChange={(event) => updateField('dateOfBirth', event.currentTarget.value)}
             error={fieldErrors.dateOfBirth ? t(`errors.fields.${fieldErrors.dateOfBirth}`) : null}
+            classNames={{ input: form.dateOfBirth ? 'date-input has-value' : 'date-input' }}
             required
           />
         </div>

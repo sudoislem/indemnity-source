@@ -585,6 +585,7 @@ export default function StaffAccounts({ mode = 'citizens' }) {
               value={createForm.dateOfBirth}
               onChange={(event) => updateCreate('dateOfBirth', event.currentTarget.value)}
               error={createErrors.dateOfBirth ? t(`errors.fields.${createErrors.dateOfBirth}`) : null}
+              classNames={{ input: createForm.dateOfBirth ? 'date-input has-value' : 'date-input' }}
               required
             />
             <TextInput

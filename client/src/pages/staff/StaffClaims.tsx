@@ -192,6 +192,7 @@ export default function StaffClaims() {
           aria-label={t('staff.dateFrom')}
           placeholder={t('staff.dateFrom')}
           className="tnum filter-date"
+          classNames={{ input: dateFrom ? 'date-input has-value' : 'date-input' }}
         />
         <TextInput
           type="date"
@@ -203,6 +204,7 @@ export default function StaffClaims() {
           aria-label={t('staff.dateTo')}
           placeholder={t('staff.dateTo')}
           className="tnum filter-date"
+          classNames={{ input: dateTo ? 'date-input has-value' : 'date-input' }}
         />
         <Button variant="default" onClick={resetFilters} disabled={!hasFilters}>
           {t('common.clear')}
