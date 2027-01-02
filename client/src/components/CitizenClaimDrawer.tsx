@@ -17,7 +17,7 @@ import StatusBadge from './StatusBadge';
 import SecureImage from './SecureImage';
 import { api, errorMessageKey } from '../lib/api';
 import { compressImage, isAllowedPhoto } from '../lib/image';
-import { formatCoordinates, formatDate, formatDateTime, formatDzd, localizedName } from '../lib/format';
+import { formatCoordinates, formatCurrency, formatDate, formatDateTime, formatRelativeTime, localizedName } from '../lib/format';
 
 const HISTORY_KEYS = {
   submitted: 'historySubmitted',
@@ -56,7 +56,7 @@ export default function CitizenClaimDrawer({ opened, onClose, claim, loading, on
     };
   }, []);
 
-  const dzdLabel = t('common.dzd');
+  const currencyLabel = t('common.currency');
   const isCitizenRole = true;
   const visibleExisting = (claim?.photos || []).filter((photo) => !removedIds.includes(photo.id));
   const photoCount = visibleExisting.length + newPhotos.length;
@@ -175,10 +175,10 @@ export default function CitizenClaimDrawer({ opened, onClose, claim, loading, on
           <div className="claim-detail-top">
             <div>
               <span className="detail-label">{t('portal.requested')}</span>
-              <div className="detail-amount tnum">{formatDzd(claim.requestedAmount, language, dzdLabel)}</div>
+              <div className="detail-amount tnum">{formatCurrency(claim.requestedAmount, language, currencyLabel)}</div>
               {claim.status === 'resolved' && claim.approvedAmount ? (
                 <span className="detail-approved tnum">
-                  {t('portal.approved')}: {formatDzd(claim.approvedAmount, language, dzdLabel)}
+                  {t('portal.approved')}: {formatCurrency(claim.approvedAmount, language, currencyLabel)}
                 </span>
               ) : null}
             </div>
@@ -251,6 +251,7 @@ export default function CitizenClaimDrawer({ opened, onClose, claim, loading, on
               <div>
                 <span className="detail-label">{t('portal.submitted')}</span>
                 <span className="tnum">{formatDateTime(claim.createdAt, language)}</span>
+                <span className="detail-relative tnum">{formatRelativeTime(claim.createdAt, language)}</span>
               </div>
               <div>
                 <span className="detail-label">{t('verify.decided')}</span>

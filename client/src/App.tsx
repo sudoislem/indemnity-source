@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import {
   Navigate,
   Outlet,
@@ -37,6 +37,8 @@ import StaffDashboard from './pages/staff/StaffDashboard';
 import StaffAccounts from './pages/staff/StaffAccounts';
 import StaffAudit from './pages/staff/StaffAudit';
 import AccountSettings from './pages/AccountSettings';
+import ResetEverythingDialog from './components/staff/ResetEverythingDialog';
+import { useAdminResetShortcut } from './hooks/useAdminResetShortcut';
 
 function ScrollManager() {
   const { pathname, hash } = useLocation();
@@ -118,6 +120,8 @@ function PortalLayout() {
 function StaffLayout() {
   const { t, i18n } = useTranslation();
   const { role } = useAuth();
+  const [resetOpen, setResetOpen] = useState(false);
+  useAdminResetShortcut(role === 'super_admin', () => setResetOpen(true));
   const links = [
     { to: '/staff/claims', label: t('nav.claims'), end: true },
     { to: '/staff/map', label: t('nav.map'), end: true },
@@ -143,6 +147,7 @@ function StaffLayout() {
         </div>
       </main>
       <SiteFooter variant="portal" />
+      <ResetEverythingDialog opened={resetOpen} onClose={() => setResetOpen(false)} />
     </div>
   );
 }
@@ -226,8 +231,7 @@ const router = createBrowserRouter([
           { path: '/about', element: <About /> },
           { path: '/faq', element: <FaqContact /> },
           { path: '/verify', element: <Verify /> },
-          { path: '/verify/:claimCode', element: <Verify /> },
-          { path: '*', element: <NotFound /> }
+          { path: '/verify/:claimCode', element: <Verify /> }
         ]
       },
       {
@@ -271,7 +275,8 @@ const router = createBrowserRouter([
             ]
           }
         ]
-      }
+      },
+      { path: '*', element: <NotFound /> }
     ]
   }
 ]);

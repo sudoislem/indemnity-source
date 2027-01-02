@@ -4,10 +4,10 @@ import { IconAlertTriangle, IconArrowRight, IconFileDescription, IconSearch } fr
 import { useTranslation } from 'react-i18next';
 import EmptyState from '../../components/EmptyState';
 import StatusBadge from '../../components/StatusBadge';
-import ClaimDetailDrawer from '../../components/ClaimDetailDrawer';
+import StaffClaimDrawer from '../../components/StaffClaimDrawer';
 import { api, errorMessageKey } from '../../lib/api';
 import { autocompleteFilter } from '../../lib/search';
-import { formatDate, formatDzd, localizedName } from '../../lib/format';
+import { formatDate, formatCurrency, formatRelativeTime, localizedName } from '../../lib/format';
 import { wilayas } from '../../data/wilayas';
 
 const CATEGORY_VALUES = ['orchards_crops', 'livestock', 'structures', 'equipment', 'vehicles', 'other'];
@@ -109,7 +109,7 @@ export default function StaffClaims() {
   };
 
   const hasFilters = Boolean(search || status || category || wilayaCode || dateFrom || dateTo);
-  const dzdLabel = t('common.dzd');
+  const currencyLabel = t('common.currency');
 
   const statusData = [
     { value: 'queued', label: t('status.queued') },
@@ -191,7 +191,7 @@ export default function StaffClaims() {
           }}
           aria-label={t('staff.dateFrom')}
           placeholder={t('staff.dateFrom')}
-          className="tnum"
+          className="tnum filter-date"
         />
         <TextInput
           type="date"
@@ -202,7 +202,7 @@ export default function StaffClaims() {
           }}
           aria-label={t('staff.dateTo')}
           placeholder={t('staff.dateTo')}
-          className="tnum"
+          className="tnum filter-date"
         />
         <Button variant="default" onClick={resetFilters} disabled={!hasFilters}>
           {t('common.clear')}
@@ -272,9 +272,14 @@ export default function StaffClaims() {
                       </div>
                     </Table.Td>
                     <Table.Td>{t(`categories.${claim.category}`)}</Table.Td>
-                    <Table.Td><span className="tnum">{formatDzd(claim.requestedAmount, language, dzdLabel)}</span></Table.Td>
+                    <Table.Td><span className="tnum">{formatCurrency(claim.requestedAmount, language, currencyLabel)}</span></Table.Td>
                     <Table.Td><StatusBadge status={claim.status} size="sm" /></Table.Td>
-                    <Table.Td><span className="tnum">{formatDate(claim.createdAt, language)}</span></Table.Td>
+                    <Table.Td>
+                      <div className="table-person">
+                        <span className="tnum">{formatDate(claim.createdAt, language)}</span>
+                        <span className="muted-text tnum">{formatRelativeTime(claim.createdAt, language)}</span>
+                      </div>
+                    </Table.Td>
                     <Table.Td>
                       <Button
                         size="xs"
@@ -302,7 +307,7 @@ export default function StaffClaims() {
         </>
       ) : null}
 
-      <ClaimDetailDrawer
+      <StaffClaimDrawer
         claimId={activeClaimId}
         opened={drawerOpened}
         onClose={() => setDrawerOpened(false)}

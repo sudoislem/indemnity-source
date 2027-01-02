@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom';
 import { Button } from '@mantine/core';
-import { IconArrowRight, IconCheck, IconShieldCheck } from '@tabler/icons-react';
+import { IconArrowRight, IconCheck, IconFlask, IconShieldCheck } from '@tabler/icons-react';
 import { useTranslation } from 'react-i18next';
 import FireFacts from '../components/FireFacts';
 
@@ -74,6 +74,15 @@ export default function About() {
           </div>
           <div className="about-body">
             <p>{t('about.termsIntro')}</p>
+            <div className="terms-notice" role="note">
+              <span className="terms-notice-icon" aria-hidden="true">
+                <IconFlask size={20} stroke={1.6} />
+              </span>
+              <div>
+                <strong>{t('about.termsTestingTitle')}</strong>
+                <p>{t('about.termsTesting')}</p>
+              </div>
+            </div>
             <ol className="terms-list">
               {terms.map((term, index) => (
                 <li key={term}>

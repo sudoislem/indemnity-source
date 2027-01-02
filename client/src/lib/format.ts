@@ -14,8 +14,39 @@ export function formatNumber(value: unknown, language: string): string {
   return new Intl.NumberFormat(localeFor(language), { maximumFractionDigits: 0 }).format(toNumber(value));
 }
 
-export function formatDzd(value: unknown, language: string, currencyLabel = 'DZD'): string {
+export function formatCurrency(value: unknown, language: string, currencyLabel = 'DA'): string {
   return `${formatNumber(value, language)} ${currencyLabel}`;
+}
+
+export function formatRelativeTime(value: string | number | Date | null | undefined, language: string): string {
+  if (!value) {
+    return '';
+  }
+  const date = new Date(value);
+  if (Number.isNaN(date.getTime())) {
+    return '';
+  }
+  const diffMs = date.getTime() - Date.now();
+  const absMinutes = Math.abs(diffMs) / 60000;
+  const formatter = new Intl.RelativeTimeFormat(localeFor(language), { numeric: 'always' });
+  if (absMinutes < 60) {
+    const minutes = Math.round(diffMs / 60000);
+    return formatter.format(minutes === 0 ? -1 : minutes, 'minute');
+  }
+  const absHours = absMinutes / 60;
+  if (absHours < 24) {
+    return formatter.format(Math.round(diffMs / 3600000), 'hour');
+  }
+  const days = Math.round(diffMs / 86400000);
+  if (Math.abs(days) < 30) {
+    return formatter.format(days, 'day');
+  }
+  const months = Math.round(days / 30.4375);
+  if (Math.abs(months) < 12) {
+    return formatter.format(months, 'month');
+  }
+  const years = Math.trunc(months / 12);
+  return formatter.format(years, 'year');
 }
 
 export function formatDate(value: string | number | Date | null | undefined, language: string): string {

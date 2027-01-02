@@ -840,6 +840,7 @@ export async function getPublicStats() {
     'approvedAmount',
     'uid'
   ).limit(5000).get();
+  const membersSnap = await db.collection('users').where('role', '==', 'citizen').select('role').get();
   let totalRequested = 0;
   let totalDisbursed = 0;
   let ongoingClaims = 0;
@@ -861,7 +862,8 @@ export async function getPublicStats() {
     peopleCompensated: compensated.size,
     totalDisbursedAmount: totalDisbursed,
     ongoingClaims,
-    currency: 'DZD'
+    members: membersSnap.size,
+    currency: 'DA'
   };
   publicStatsCache = { at: now, data };
   return data;
@@ -869,7 +871,7 @@ export async function getPublicStats() {
 
 function maskAmount(amount) {
   const formatted = new Intl.NumberFormat('en-US').format(Number(amount) || 0);
-  return `${formatted.replace(/\d/g, '•')} DZD`;
+  return `${formatted.replace(/\d/g, '•')} DA`;
 }
 
 function maskCode(code) {
@@ -894,6 +896,6 @@ export async function getPublicVerification(rawCode) {
     submittedAt: toIso(data.createdAt),
     decidedAt: toIso(data.decidedAt || data.resolvedAt),
     requestedAmountMasked: maskAmount(data.requestedAmount),
-    currency: 'DZD'
+    currency: 'DA'
   };
 }

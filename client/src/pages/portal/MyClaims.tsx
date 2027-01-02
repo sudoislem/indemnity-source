@@ -19,7 +19,7 @@ import QrModal from '../../components/QrModal';
 import CitizenClaimDrawer from '../../components/CitizenClaimDrawer';
 import { api, errorMessageKey } from '../../lib/api';
 import { autocompleteFilter } from '../../lib/search';
-import { formatCoordinates, formatDate, formatDzd, localizedName } from '../../lib/format';
+import { formatCoordinates, formatCurrency, formatDate, formatRelativeTime, localizedName } from '../../lib/format';
 
 export default function MyClaims() {
   const { t, i18n } = useTranslation();
@@ -125,7 +125,7 @@ export default function MyClaims() {
     { value: 'refused', label: t('status.refused') }
   ];
   const hasFilters = Boolean(statusFilter || search);
-  const dzdLabel = t('common.dzd');
+  const currencyLabel = t('common.currency');
 
   const clearFilters = () => {
     setStatusFilter('');
@@ -244,17 +244,20 @@ export default function MyClaims() {
                 <div className="claim-card-main">
                   <div className="claim-amount-block">
                     <span className="detail-label">{t('portal.requested')}</span>
-                    <div className="claim-amount tnum">{formatDzd(claim.requestedAmount, language, dzdLabel)}</div>
+                    <div className="claim-amount tnum">{formatCurrency(claim.requestedAmount, language, currencyLabel)}</div>
                     {claim.status === 'resolved' && claim.approvedAmount ? (
                       <span className="detail-approved tnum">
-                        {t('portal.approved')}: {formatDzd(claim.approvedAmount, language, dzdLabel)}
+                        {t('portal.approved')}: {formatCurrency(claim.approvedAmount, language, currencyLabel)}
                       </span>
                     ) : null}
                   </div>
                   <div className="claim-meta">
                     <span>{t(`categories.${claim.category}`)}</span>
                     <span>{localizedName(claim.wilaya, language)} · {localizedName(claim.commune, language)}</span>
-                    <span className="tnum">{t('portal.submitted')} {formatDate(claim.createdAt, language)}</span>
+                    <span className="tnum">
+                      {t('portal.submitted')} {formatDate(claim.createdAt, language)}
+                      {claim.createdAt ? <span className="claim-relative"> · {formatRelativeTime(claim.createdAt, language)}</span> : null}
+                    </span>
                     {claim.location ? <span className="mono tnum claim-coords">{formatCoordinates(claim.location)}</span> : null}
                   </div>
                 </div>

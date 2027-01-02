@@ -21,7 +21,7 @@ import {
   formatAmountInput,
   formatCoordinates,
   formatDateTime,
-  formatDzd
+  formatCurrency
 } from '../lib/format';
 import { isInsideAlgeria } from '../lib/geo';
 import { validateClaim } from '../lib/validators';
@@ -545,14 +545,14 @@ export default function ClaimForm({ mode = 'new', claim = null }) {
             error={fieldErrors.requestedAmount ? t(`errors.fields.${fieldErrors.requestedAmount}`) : null}
             inputMode="numeric"
             autoComplete="off"
-            rightSection={<span className="input-suffix">{t('common.dzd')}</span>}
+            rightSection={<span className="input-suffix">{t('common.currency')}</span>}
             rightSectionWidth={58}
             className="tnum"
           />
           {Number(form.requestedAmount) > 0 ? (
             <div className="amount-preview">
               <span>{t('claim.amountPreview')}</span>
-              <strong className="tnum">{formatDzd(form.requestedAmount, language, t('common.dzd'))}</strong>
+              <strong className="tnum">{formatCurrency(form.requestedAmount, language, t('common.currency'))}</strong>
             </div>
           ) : null}
         </div>

@@ -18,7 +18,7 @@ import {
 } from 'recharts';
 import EmptyState from '../../components/EmptyState';
 import { api, errorMessageKey } from '../../lib/api';
-import { formatDzd, formatNumber, formatShortMonth, localizedName } from '../../lib/format';
+import { formatCurrency, formatNumber, formatShortMonth, localizedName } from '../../lib/format';
 import { localeFor } from '../../i18n/index';
 
 const STATUS_COLORS = {
@@ -63,7 +63,7 @@ export default function StaffDashboard() {
     };
   }, [reloadKey, t]);
 
-  const dzdLabel = t('common.dzd');
+  const currencyLabel = t('common.currency');
   const tooltipStyle = {
     backgroundColor: 'var(--bg)',
     border: '1px solid var(--border)',
@@ -82,8 +82,8 @@ export default function StaffDashboard() {
   const kpis = data?.kpis;
   const kpiCards = kpis ? [
     { key: 'total', label: t('staff.kpiTotal'), value: formatNumber(kpis.totalClaims, language), raw: kpis.totalClaims },
-    { key: 'requested', label: t('staff.kpiRequested'), value: formatDzd(kpis.totalRequested, language, dzdLabel), raw: kpis.totalRequested },
-    { key: 'disbursed', label: t('staff.kpiDisbursed'), value: formatDzd(kpis.totalDisbursed, language, dzdLabel), raw: kpis.totalDisbursed },
+    { key: 'requested', label: t('staff.kpiRequested'), value: formatCurrency(kpis.totalRequested, language, currencyLabel), raw: kpis.totalRequested },
+    { key: 'disbursed', label: t('staff.kpiDisbursed'), value: formatCurrency(kpis.totalDisbursed, language, currencyLabel), raw: kpis.totalDisbursed },
     { key: 'people', label: t('staff.kpiPeople'), value: formatNumber(kpis.peopleCompensated, language), raw: kpis.peopleCompensated }
   ] : [];
 
@@ -211,7 +211,7 @@ export default function StaffDashboard() {
                     <Tooltip
                       contentStyle={tooltipStyle}
                       labelStyle={{ color: 'var(--text)', fontWeight: 600, marginBottom: 4 }}
-                      formatter={(value, name) => [formatDzd(value, language, dzdLabel), name]}
+                      formatter={(value, name) => [formatCurrency(value, language, currencyLabel), name]}
                     />
                     <Area
                       type="monotone"
@@ -272,7 +272,7 @@ export default function StaffDashboard() {
                         {item.name}
                       </span>
                       <span className="tnum">{formatNumber(item.value, language)}</span>
-                      <span className="muted-text tnum">{formatDzd(item.requested, language, dzdLabel)}</span>
+                      <span className="muted-text tnum">{formatCurrency(item.requested, language, currencyLabel)}</span>
                     </div>
                   ))}
                 </div>
@@ -301,7 +301,7 @@ export default function StaffDashboard() {
                       cursor={{ fill: 'rgba(243,202,103,0.06)' }}
                       contentStyle={tooltipStyle}
                       formatter={(value, name, item) => [
-                        `${formatNumber(value, language)} · ${formatDzd(item.payload.requested, language, dzdLabel)}`,
+                        `${formatNumber(value, language)} · ${formatCurrency(item.payload.requested, language, currencyLabel)}`,
                         t('staff.seriesCount')
                       ]}
                     />
@@ -337,7 +337,7 @@ export default function StaffDashboard() {
                       cursor={{ fill: 'rgba(243,202,103,0.06)' }}
                       contentStyle={tooltipStyle}
                       formatter={(value, name, item) => [
-                        `${formatNumber(value, language)} · ${formatDzd(item.payload.requested, language, dzdLabel)}`,
+                        `${formatNumber(value, language)} · ${formatCurrency(item.payload.requested, language, currencyLabel)}`,
                         t('staff.seriesCount')
                       ]}
                     />

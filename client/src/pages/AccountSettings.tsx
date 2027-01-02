@@ -14,6 +14,7 @@ import {
 } from '@tabler/icons-react';
 import { useTranslation } from 'react-i18next';
 import { api, errorMessageKey } from '../lib/api';
+import { signInWithCustomToken } from '../lib/firebase';
 import {
   isEmail,
   isStrongPassword,
@@ -97,8 +98,23 @@ export default function AccountSettings() {
       const data = await api.patch('/api/account', { firstName, lastName, username, email, phone });
       setForm(fieldsFrom(data.profile, user));
       if (data.emailChanged) {
+        if (data.customToken) {
+          try {
+            await signInWithCustomToken(data.customToken);
+          } catch {
+            await signOut();
+            navigate('/signin', { replace: true });
+            return;
+          }
+        }
         await refreshProfile(true);
-        navigate('/verify-email', { replace: true, state: { devVerificationLink: data.devVerificationLink || '' } });
+        navigate('/verify-email', {
+          replace: true,
+          state: {
+            devVerificationLink: data.devVerificationLink || '',
+            verificationEmailSent: data.verificationEmailSent !== false
+          }
+        });
         return;
       }
       setProfileSuccess(t('settings.profileSaved'));

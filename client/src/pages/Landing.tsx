@@ -1,5 +1,4 @@
 import { Fragment, useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
-import type { CSSProperties } from 'react';
 import { Link } from 'react-router-dom';
 import { Button } from '@mantine/core';
 import { IconArrowRight } from '@tabler/icons-react';
@@ -9,19 +8,13 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import SiteHeader from '../components/SiteHeader';
 import SiteFooter from '../components/SiteFooter';
 import IntroCurtain from '../components/IntroCurtain';
+import HeroHalftone from '../components/landing/HeroHalftone';
+import StatementSketch from '../components/landing/StatementSketch';
 import { api } from '../lib/api';
 import { localeFor } from '../i18n/index';
 import { useAuth } from '../context/AuthContext';
 
 gsap.registerPlugin(ScrollTrigger);
-
-const EMBERS = Array.from({ length: 16 }, (_, index) => ({
-  x: `${6 + ((index * 17) % 88)}%`,
-  delay: `-${(index * 0.9) % 12}s`,
-  dur: `${9 + (index % 5) * 1.8}s`,
-  size: `${2 + (index % 3)}px`,
-  drift: `${(index % 2 === 0 ? 1 : -1) * (18 + index * 4)}px`
-}));
 
 const QR_ROWS = [
   '111111101',
@@ -93,7 +86,7 @@ function AnimatedCounter({ value, language }) {
 
 export default function Landing() {
   const { t, i18n } = useTranslation();
-  const { profile } = useAuth();
+  const { profile, role } = useAuth();
   const language = i18n.language || 'en';
   const rootRef = useRef(null);
   const [showIntro, setShowIntro] = useState(() => !readIntroFlag());
@@ -101,7 +94,7 @@ export default function Landing() {
   const [stats, setStats] = useState({
     totalClaims: 0,
     peopleCompensated: 0,
-    ongoingClaims: 0
+    members: 0
   });
 
   useEffect(() => {
@@ -112,7 +105,7 @@ export default function Landing() {
           setStats({
             totalClaims: data.totalClaims || 0,
             peopleCompensated: data.peopleCompensated || 0,
-            ongoingClaims: data.ongoingClaims || 0
+            members: data.members || 0
           });
         }
       })
@@ -295,7 +288,9 @@ export default function Landing() {
     };
   }, [introDone, language]);
 
+  const isStaff = role === 'employee' || role === 'super_admin';
   const primaryTarget = profile ? (profile.role === 'citizen' ? '/portal/new' : '/staff') : '/signup';
+  const primaryLabel = isStaff ? t('nav.management') : t('landing.ctaPrimary');
   const statementWords = t('landing.statement').trim().split(/\s+/).filter(Boolean);
   const tickerItems = [t('landing.ticker1'), t('landing.ticker2'), t('landing.ticker3')];
   const steps = [1, 2, 3, 4].map((index) => ({
@@ -311,21 +306,7 @@ export default function Landing() {
       <main id="main-content">
         <section className="hero" aria-labelledby="hero-title">
           <div className="hero-backdrop" aria-hidden="true">
-            <div className="hero-halo" />
-            <div className="hero-embers">
-              {EMBERS.map((ember, index) => (
-                <span
-                  key={index}
-                  style={{
-                    '--x': ember.x,
-                    '--delay': ember.delay,
-                    '--dur': ember.dur,
-                    '--size': ember.size,
-                    '--drift': ember.drift
-                  } as CSSProperties}
-                />
-              ))}
-            </div>
+            <HeroHalftone />
           </div>
           <div className="container hero-inner">
             <div className="hero-copy">
@@ -346,7 +327,7 @@ export default function Landing() {
                   variant="filled"
                   rightSection={<IconArrowRight size={18} aria-hidden="true" className="directional-arrow" />}
                 >
-                  {t('landing.ctaPrimary')}
+                  {primaryLabel}
                 </Button>
                 <Button component={Link} to="/verify" size="lg" variant="default" className="btn-outline">
                   {t('landing.ctaSecondary')}
@@ -376,13 +357,7 @@ export default function Landing() {
               <span className="statement-mark" aria-hidden="true">“</span>
             </div>
             <div className="statement-wrap">
-              <svg className="statement-draw" viewBox="0 0 1000 420" preserveAspectRatio="none" aria-hidden="true" focusable="false">
-                <path
-                  className="statement-draw-line"
-                  pathLength="1"
-                  d="M 990 245 C 991 200 991 150 986 110 C 980 55 946 10 890 7 C 820 3 740 8 660 5 C 570 2 470 7 380 4 C 300 2 220 4 150 8 C 85 12 18 52 11 108 C 5 160 7 230 9 292 C 11 355 52 406 118 412 C 190 419 270 412 350 415 C 450 418 560 414 660 417 C 740 419 810 416 870 411 C 938 406 986 364 989 310 C 991 290 991 268 990 245 C 988 224 982 210 966 202"
-                />
-              </svg>
+              <StatementSketch />
               <p className="statement">
                 {statementWords.map((word, index) => (
                   <Fragment key={`${word}-${index}`}>
@@ -411,9 +386,9 @@ export default function Landing() {
               <div className="stat-row">
                 <div className="stat-row-head">
                   <span className="stat-index mono tnum">02</span>
-                  <span className="stat-label">{t('landing.statsOngoing')}</span>
+                  <span className="stat-label">{t('landing.statsMembers')}</span>
                 </div>
-                <AnimatedCounter value={stats.ongoingClaims} language={language} />
+                <AnimatedCounter value={stats.members} language={language} />
               </div>
               <div className="stat-row">
                 <div className="stat-row-head">

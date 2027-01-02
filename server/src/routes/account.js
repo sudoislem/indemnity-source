@@ -10,7 +10,7 @@ import {
   disableOwnAccount,
   getOwnAccount,
   updateOwnAccount
-} from '../services/account.js';
+} from '../services/accountProfile.js';
 
 const router = Router();
 

@@ -158,6 +158,10 @@ export const setAccountPasswordSchema = z.object({
   password: passwordSchema
 });
 
+export const resetEverythingSchema = z.object({
+  confirm: z.literal(true)
+});
+
 export const claimCodeSchema = z.string().trim().toUpperCase().regex(/^IND-\d{4}-[A-Z0-9]{6}$/);
 
 export function parseClaimFilters(query) {

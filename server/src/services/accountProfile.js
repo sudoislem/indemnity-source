@@ -2,8 +2,8 @@ import { config } from '../config.js';
 import { auth, db, FieldValue } from '../firebase.js';
 import { AppError } from '../utils/errors.js';
 import { actorFromRequest, requestMeta, writeAudit } from './audit.js';
-import { reserveUsername, sanitizeProfile } from './accounts.js';
-import { identitySignIn } from './identity.js';
+import { reserveUsername, sanitizeProfile } from './staffAccounts.js';
+import { identitySignIn, identitySignInWithCustomToken, sendVerificationEmail } from './identity.js';
 
 function verificationUrl() {
   return `${config.clientOrigins[0] || 'http://127.0.0.1:5173'}/verify-email`;
@@ -56,6 +56,8 @@ export async function updateOwnAccount({ req, input }) {
 
   let emailChanged = false;
   let devVerificationLink = '';
+  let verificationEmailSent = false;
+  let customToken = '';
   const nextEmail = input.email !== undefined ? input.email.toLowerCase() : null;
   if (nextEmail && nextEmail !== String(current.email || '').toLowerCase()) {
     try {
@@ -76,22 +78,39 @@ export async function updateOwnAccount({ req, input }) {
     updates.email = nextEmail;
     emailChanged = true;
     metadata.email = nextEmail;
-    if (config.firebase.useEmulators) {
-      try {
-        devVerificationLink = await auth.generateEmailVerificationLink(nextEmail, { url: verificationUrl() });
-      } catch {
-        devVerificationLink = '';
-      }
-    }
   }
 
   if (Object.keys(updates).length === 1) {
-    return { profile: sanitizeProfile(uid, current), emailChanged: false, devVerificationLink: '' };
+    return {
+      profile: sanitizeProfile(uid, current),
+      emailChanged: false,
+      devVerificationLink: '',
+      verificationEmailSent: false,
+      customToken: ''
+    };
   }
   if (Object.keys(authUpdates).length > 0) {
     await auth.updateUser(uid, authUpdates);
   }
   await db.collection('users').doc(uid).update(updates);
+  if (emailChanged) {
+    customToken = await auth.createCustomToken(uid, { role: current.role });
+    if (config.firebase.useEmulators) {
+      try {
+        devVerificationLink = await auth.generateEmailVerificationLink(nextEmail, { url: verificationUrl() });
+        verificationEmailSent = true;
+      } catch {
+        devVerificationLink = '';
+        verificationEmailSent = false;
+      }
+    } else {
+      const exchanged = await identitySignInWithCustomToken(customToken);
+      if (exchanged.ok) {
+        const mail = await sendVerificationEmail(exchanged.data.idToken);
+        verificationEmailSent = mail.ok;
+      }
+    }
+  }
   const updated = await loadProfile(uid);
   await writeAudit({
     actor: actorFromRequest(req),
@@ -105,7 +124,9 @@ export async function updateOwnAccount({ req, input }) {
   return {
     profile: sanitizeProfile(uid, updated),
     emailChanged,
-    devVerificationLink
+    devVerificationLink,
+    verificationEmailSent,
+    customToken
   };
 }
 
@@ -116,6 +137,12 @@ export async function changeOwnPassword({ req, input }) {
   const email = userRecord.email || req.user.email || current.email;
   const result = await identitySignIn(email, input.currentPassword);
   if (!result.ok) {
+    if (result.errorCode === 'TOO_MANY_ATTEMPTS_TRY_LATER') {
+      throw new AppError(429, 'TOO_MANY_ATTEMPTS', 'Too many attempts. Try again later.');
+    }
+    if (result.errorCode === 'CONFIGURATION_NOT_FOUND' || result.errorCode === 'API_KEY_INVALID' || result.errorCode === 'NETWORK_ERROR') {
+      throw new AppError(503, 'AUTH_UNAVAILABLE', 'The authentication service is not available');
+    }
     throw new AppError(400, 'INVALID_CURRENT_PASSWORD', 'Current password is not correct', {
       currentPassword: 'Current password is not correct'
     });

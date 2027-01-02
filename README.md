@@ -1,8 +1,8 @@
 # Indemnity
 
-Indemnity is a mobile-responsive full-stack web platform for forest fire compensation claims in Algeria. It moves a paper-based process into one trackable digital flow: a citizen files a claim with photos, a location on the map, and an amount in DZD; staff review, resolve, or refuse it with a reason; every action is recorded in the claim timeline and the audit log; and every claim code can be verified publicly without exposing private citizen data.
+Indemnity is a mobile-responsive full-stack web platform for forest fire compensation claims in Algeria. It moves a paper-based process into one trackable digital flow: a citizen files a claim with photos, a location on the map, and an estimated value in DA; staff review, resolve, or refuse it with a reason; every action is recorded in the claim timeline and the audit log; and every claim code can be verified publicly without exposing private citizen data.
 
-The interface is minimal and themeable: pure white background, pure black text, and fire orange accents by default, with a persisted dark theme toggle. It uses English, French, and Arabic with full RTL support, native scrolling with GSAP motion, and clean JavaScript and JSX.
+The interface is minimal and themeable: pure white background, pure black text, and fire orange accents by default, with a persisted dark theme toggle. It uses French by default, with English and Arabic available with full RTL support, native scrolling with GSAP motion, and clean JavaScript and JSX.
 
 ## Stack
 
@@ -13,7 +13,7 @@ The interface is minimal and themeable: pure white background, pure black text, 
 
 ## Repository layout
 
-- `client/` contains the Vite React app: public pages, auth pages, citizen portal, staff pages, i18n locales, shared components, and the design system in `src/styles.css`.
+- `client/` contains the Vite React app: public pages, auth pages, citizen portal, staff pages, i18n locales, shared components, and the design system in `src/base.css` and `src/design.css`.
 - `server/` contains the Express API, Firebase Admin setup, validation schemas, security middleware, services, routes, seed fixtures, and the syntax check script.
 - `firebase.json`, `firestore.rules`, `firestore.indexes.json`, and `storage.rules` hold Firebase configuration and security rules.
 - `client/.env.example` and `server/.env.example` list the environment variables for both apps.
@@ -163,7 +163,7 @@ Package scripts:
 ### Citizen portal
 
 - `/portal/claims` lists only the signed-in citizen's claims with search, status filter, pagination, claim details, QR code, printable receipt, edit, and appeal actions.
-- `/portal/new` creates a claim with a category, description, wilaya and commune from the 69 wilayas and 1,541 communes dataset, a map-click location constrained to Algeria, compressed proof photos, and a requested amount in DZD. Drafts are saved locally in the browser.
+- `/portal/new` creates a claim with a category, description, wilaya and commune from the 69 wilayas and 1,541 communes dataset, a map-click location constrained to Algeria, compressed proof photos, and an estimated money value in DA. Drafts are saved locally in the browser.
 - `/portal/claims/:claimId/edit` allows edits while a claim is queued.
 - `/portal/claims/:claimId/receipt` renders a printable receipt with a QR code that opens the public verification page.
 - `/portal/settings` and `/staff/settings` share Account Settings: edit first name, last name, username, phone, and email; change password; disable the account; or delete it. Email changes start a new verification flow, disabling signs the account out, and deletion removes the profile, username reservation, and Auth user.
@@ -256,7 +256,7 @@ The hosted Auth project sends verification emails through Identity Toolkit (`sen
 
 ## Deployment
 
-- Source code: `https://github.com/sudoislem/indemnity`.
+- Source code: `https://github.com/sudoislem/indemnity-source`.
 - Vercel project: `indemnity` under the `islemamrani's projects` team.
 - `vercel.json` uses Vercel Services: the Vite client is served at `/`, and the Express API is served at `/api/*` from the same deployment. Set the variables from `client/.env` and `server/.env` in the Vercel project for Production and Preview.
 
@@ -273,7 +273,7 @@ To run against a different hosted Firebase project:
 
 Current hosted project status (`indemnity-2ab82`):
 
-- Production URL: `https://indemnity-mu.vercel.app`, built with Vercel Services (`client` as the Vite frontend and `server` as the Express API).
+- Production URL: `https://indemnity-pfe.vercel.app`, built with Vercel Services (`client` as the Vite frontend and `server` as the Express API).
 - Firestore database `(default)` exists in `europe-west9` (Paris) in production mode with the closed `firestore.rules`; `firestore.indexes.json` is deployed.
 - Email/Password is enabled in Firebase Authentication, and the Web app config is in `client/.env`.
 - A Firebase Admin service account key is stored base64-encoded in `server/.env` as `FIREBASE_SERVICE_ACCOUNT`.

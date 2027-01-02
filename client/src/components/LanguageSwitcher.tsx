@@ -18,7 +18,7 @@ export default function LanguageSwitcher({ compact = false }: LanguageSwitcherPr
   const { t, i18n } = useTranslation();
   const current: Language = (supportedLanguages as readonly string[]).includes(i18n.language)
     ? (i18n.language as Language)
-    : 'en';
+    : 'fr';
 
   if (compact) {
     return (

@@ -12,7 +12,7 @@ import {
   applyMapLanguage,
   controlPosition
 } from '../lib/geo';
-import { formatDzd } from '../lib/format';
+import { formatCurrency } from '../lib/format';
 
 let rtlPluginRequested = false;
 
@@ -53,7 +53,7 @@ export default function StaffClaimsMap({ data, language = 'en', onSelect }) {
     if (!container) {
       return undefined;
     }
-    const dzdLabel = t('common.dzd');
+    const currencyLabel = t('common.currency');
     if (language === 'ar') {
       ensureRtlPlugin();
     }
@@ -116,7 +116,7 @@ export default function StaffClaimsMap({ data, language = 'en', onSelect }) {
       meta.dir = root.dir;
       const amount = document.createElement('span');
       amount.className = 'mono tnum';
-      amount.textContent = formatDzd(properties.requestedAmount, language, dzdLabel);
+      amount.textContent = formatCurrency(properties.requestedAmount, language, currencyLabel);
       const category = document.createElement('span');
       category.textContent = t(`categories.${properties.category}`);
       meta.append(amount, category);

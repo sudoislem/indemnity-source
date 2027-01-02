@@ -5,7 +5,7 @@ import { IconArrowLeft, IconPrinter } from '@tabler/icons-react';
 import QRCode from 'qrcode';
 import { useTranslation } from 'react-i18next';
 import { api, errorMessageKey } from '../../lib/api';
-import { formatDate, formatDzd, localizedName } from '../../lib/format';
+import { formatDate, formatCurrency, formatRelativeTime, localizedName } from '../../lib/format';
 import { verificationUrl } from '../../components/QrModal';
 import logoUrl from '../../assets/logo.png';
 
@@ -96,7 +96,7 @@ export default function Receipt() {
   }
 
   const verifyLink = verificationUrl(claim.claimCode);
-  const dzdLabel = t('common.dzd');
+  const currencyLabel = t('common.currency');
 
   return (
     <div className="receipt-page">
@@ -153,6 +153,7 @@ export default function Receipt() {
           <div>
             <span className="receipt-label">{t('receipt.submitted')}</span>
             <strong className="tnum">{formatDate(claim.createdAt, language)}</strong>
+            <span className="receipt-age tnum">{formatRelativeTime(claim.createdAt, language)}</span>
           </div>
         </div>
 
@@ -164,12 +165,12 @@ export default function Receipt() {
         <section className="receipt-amounts">
           <div>
             <span className="receipt-label">{t('receipt.requested')}</span>
-            <strong className="tnum">{formatDzd(claim.requestedAmount, language, dzdLabel)}</strong>
+            <strong className="tnum">{formatCurrency(claim.requestedAmount, language, currencyLabel)}</strong>
           </div>
           {claim.status === 'resolved' && claim.approvedAmount ? (
             <div>
               <span className="receipt-label">{t('receipt.approved')}</span>
-              <strong className="tnum">{formatDzd(claim.approvedAmount, language, dzdLabel)}</strong>
+              <strong className="tnum">{formatCurrency(claim.approvedAmount, language, currencyLabel)}</strong>
             </div>
           ) : null}
         </section>

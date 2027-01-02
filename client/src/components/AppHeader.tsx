@@ -7,7 +7,7 @@ import Logo from './Logo';
 import LanguageSwitcher from './LanguageSwitcher';
 import ThemeToggle from './ThemeToggle';
 import MobileMenu from './MobileMenu';
-import NotificationBell from './NotificationsDrawer';
+import NotificationBell from './NotificationBell';
 import { useHideHeader } from '../hooks/useHideHeader';
 import { useAuth } from '../context/AuthContext';
 
@@ -18,7 +18,6 @@ export default function AppHeader({ links }) {
   const location = useLocation();
   const [opened, setOpened] = useState(false);
   const hidden = useHideHeader(opened);
-  const home = role === 'citizen' ? '/portal' : '/staff';
 
   useEffect(() => {
     setOpened(false);
@@ -35,7 +34,7 @@ export default function AppHeader({ links }) {
       <header className={`app-header ${hidden ? 'is-hidden' : 'is-visible'}`}>
         <div className="container app-header-inner">
           <div className="app-header-start">
-            <Logo to={home} />
+            <Logo to="/" />
             {role === 'super_admin' || role === 'employee' ? (
               <span className="role-chip">{t(`roles.${role}`)}</span>
             ) : null}
@@ -81,7 +80,7 @@ export default function AppHeader({ links }) {
         </div>
       </header>
 
-      <MobileMenu opened={opened} onClose={() => setOpened(false)} home={home} links={links}>
+      <MobileMenu opened={opened} onClose={() => setOpened(false)} home="/" links={links}>
         <div className="mobile-user-card">
           <span className="mobile-user-name">{profile?.displayName}</span>
           <span className="muted-text">{profile?.email}</span>

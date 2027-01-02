@@ -115,7 +115,7 @@ export default function StaffAudit() {
         <p>{t('staff.auditSubtitle')}</p>
       </header>
 
-      <div className="filters-panel">
+      <div className="filters-panel filters-panel-audit">
         <Autocomplete
           value={actorInput}
           onChange={setActorInput}
@@ -153,7 +153,7 @@ export default function StaffAudit() {
             setPage(1);
           }}
           aria-label={t('staff.dateFrom')}
-          className="tnum"
+          className="tnum filter-date"
         />
         <TextInput
           type="date"
@@ -164,7 +164,7 @@ export default function StaffAudit() {
             setPage(1);
           }}
           aria-label={t('staff.dateTo')}
-          className="tnum"
+          className="tnum filter-date"
         />
         <Button variant="default" onClick={clearFilters} disabled={!hasFilters}>{t('common.clear')}</Button>
       </div>

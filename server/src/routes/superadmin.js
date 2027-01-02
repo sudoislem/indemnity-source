@@ -1,9 +1,8 @@
 import { Router } from 'express';
-import { createCitizenSchema, updateAccountSchema } from '../schemas.js';
+import { createCitizenSchema, resetEverythingSchema, setAccountPasswordSchema, updateAccountSchema } from '../schemas.js';
 import { authenticate, requireRole } from '../middleware/auth.js';
 import { validate } from '../middleware/validate.js';
 import { asyncHandler } from '../utils/errors.js';
-import { setAccountPasswordSchema } from '../schemas.js';
 import {
   createAccount,
   deleteAccount,
@@ -13,13 +12,16 @@ import {
   setAccountPassword,
   triggerAccountPasswordReset,
   updateAccount
-} from '../services/accounts.js';
+} from '../services/staffAccounts.js';
+import { resetEverything } from '../services/resetEverything.js';
 
 export const employeesRouter = Router();
 export const auditRouter = Router();
+export const resetRouter = Router();
 
 employeesRouter.use(authenticate(), requireRole('super_admin'));
 auditRouter.use(authenticate(), requireRole('super_admin'));
+resetRouter.use(authenticate(), requireRole('super_admin'));
 
 employeesRouter.get('/', asyncHandler(async (req, res) => {
   res.json(await listAccounts('employee', req.query));
@@ -93,4 +95,8 @@ employeesRouter.delete('/:uid', asyncHandler(async (req, res) => {
 
 auditRouter.get('/', asyncHandler(async (req, res) => {
   res.json(await listAuditLogs(req.query));
+}));
+
+resetRouter.post('/', validate(resetEverythingSchema), asyncHandler(async (req, res) => {
+  res.json(await resetEverything({ req }));
 }));

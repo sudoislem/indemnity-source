@@ -43,6 +43,10 @@ export function identitySignIn(email, password) {
   });
 }
 
+export function identitySignInWithCustomToken(customToken) {
+  return callIdentity('accounts:signInWithCustomToken', { token: customToken, returnSecureToken: true });
+}
+
 export function sendVerificationEmail(idToken) {
   return callIdentity('accounts:sendOobCode', { requestType: 'VERIFY_EMAIL', idToken });
 }

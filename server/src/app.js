@@ -12,7 +12,7 @@ import claimsRouter, { notificationsRouter } from './routes/claims.js';
 import staffRouter from './routes/staff.js';
 import citizensRouter from './routes/citizens.js';
 import accountRouter from './routes/account.js';
-import { auditRouter, employeesRouter } from './routes/superadmin.js';
+import { auditRouter, employeesRouter, resetRouter } from './routes/superadmin.js';
 
 const app = express();
 
@@ -72,6 +72,7 @@ app.use('/api/staff/citizens', citizensRouter);
 app.use('/api/staff', staffRouter);
 app.use('/api/super-admin/employees', employeesRouter);
 app.use('/api/super-admin/audit', auditRouter);
+app.use('/api/super-admin/reset-everything', resetRouter);
 
 app.use(notFound);
 app.use(errorHandler);

@@ -14,7 +14,7 @@ import StatusBadge from './StatusBadge';
 import SecureImage from './SecureImage';
 import EmptyState from './EmptyState';
 import { api, errorMessageKey } from '../lib/api';
-import { formatCoordinates, formatDate, formatDateTime, formatDzd, formatNumber, localizedName } from '../lib/format';
+import { formatCoordinates, formatCurrency, formatDate, formatDateTime, formatNumber, formatRelativeTime, localizedName } from '../lib/format';
 
 const HISTORY_KEYS = {
   submitted: 'historySubmitted',
@@ -31,7 +31,7 @@ function reasonLabel(reason, t) {
   return reason;
 }
 
-export default function ClaimDetailDrawer({ claimId, opened, onClose, onChanged, onOpenClaim }) {
+export default function StaffClaimDrawer({ claimId, opened, onClose, onChanged, onOpenClaim }) {
   const { t, i18n } = useTranslation();
   const language = i18n.language || 'en';
   const isMobile = useMediaQuery('(max-width: 48em)');
@@ -88,7 +88,7 @@ export default function ClaimDetailDrawer({ claimId, opened, onClose, onChanged,
     setBusy('');
   }, [claimId]);
 
-  const dzdLabel = t('common.dzd');
+  const currencyLabel = t('common.currency');
 
   const refreshAfterAction = (updatedClaim) => {
     if (updatedClaim) {
@@ -213,10 +213,10 @@ export default function ClaimDetailDrawer({ claimId, opened, onClose, onChanged,
             <div className="claim-detail-top">
               <div>
                 <span className="detail-label">{t('portal.requested')}</span>
-                <div className="detail-amount tnum">{formatDzd(claim.requestedAmount, language, dzdLabel)}</div>
+                <div className="detail-amount tnum">{formatCurrency(claim.requestedAmount, language, currencyLabel)}</div>
                 {claim.status === 'resolved' && claim.approvedAmount ? (
                   <span className="detail-approved tnum">
-                    {t('portal.approved')}: {formatDzd(claim.approvedAmount, language, dzdLabel)}
+                    {t('portal.approved')}: {formatCurrency(claim.approvedAmount, language, currencyLabel)}
                   </span>
                 ) : null}
               </div>
@@ -291,6 +291,7 @@ export default function ClaimDetailDrawer({ claimId, opened, onClose, onChanged,
                 <div>
                   <span className="detail-label">{t('portal.submitted')}</span>
                   <span className="tnum">{formatDateTime(claim.createdAt, language)}</span>
+                  <span className="detail-relative tnum">{formatRelativeTime(claim.createdAt, language)}</span>
                 </div>
                 <div>
                   <span className="detail-label">{t('verify.decided')}</span>

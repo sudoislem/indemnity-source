@@ -3,7 +3,7 @@ import { Alert, Button, Loader } from '@mantine/core';
 import { IconAlertTriangle, IconMap2 } from '@tabler/icons-react';
 import { useTranslation } from 'react-i18next';
 import StaffClaimsMap from '../../components/StaffClaimsMap';
-import ClaimDetailDrawer from '../../components/ClaimDetailDrawer';
+import StaffClaimDrawer from '../../components/StaffClaimDrawer';
 import EmptyState from '../../components/EmptyState';
 import { api, errorMessageKey } from '../../lib/api';
 
@@ -90,7 +90,7 @@ export default function StaffMap() {
         ) : null}
       </div>
 
-      <ClaimDetailDrawer
+      <StaffClaimDrawer
         claimId={activeClaimId}
         opened={drawerOpened}
         onClose={() => setDrawerOpened(false)}

@@ -11,9 +11,9 @@ export const rtlLanguages: Language[] = ['ar'];
 function storedLanguage(): Language {
   try {
     const saved = window.localStorage.getItem('indemnity_lang');
-    return supportedLanguages.includes(saved as Language) ? (saved as Language) : 'en';
+    return supportedLanguages.includes(saved as Language) ? (saved as Language) : 'fr';
   } catch {
-    return 'en';
+    return 'fr';
   }
 }
 
@@ -35,7 +35,7 @@ i18n.use(initReactI18next).init({
     ar: { translation: ar }
   },
   lng: initialLanguage,
-  fallbackLng: 'en',
+  fallbackLng: 'fr',
   supportedLngs: supportedLanguages,
   interpolation: { escapeValue: false },
   returnNull: false

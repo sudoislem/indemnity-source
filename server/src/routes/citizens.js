@@ -11,7 +11,7 @@ import {
   setAccountPassword,
   triggerAccountPasswordReset,
   updateAccount
-} from '../services/accounts.js';
+} from '../services/staffAccounts.js';
 import { setAccountPasswordSchema } from '../schemas.js';
 
 const router = Router();

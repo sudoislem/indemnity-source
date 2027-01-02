@@ -11,7 +11,7 @@ import { useAuth } from '../context/AuthContext';
 
 export default function SiteHeader() {
   const { t } = useTranslation();
-  const { profile } = useAuth();
+  const { profile, role } = useAuth();
   const location = useLocation();
   const [opened, setOpened] = useState(false);
   const hidden = useHideHeader(opened);
@@ -27,6 +27,8 @@ export default function SiteHeader() {
   ];
   const mobileLinks = [{ to: '/', label: t('nav.home'), end: true }, ...links];
   const portalPath = profile ? (profile.role === 'citizen' ? '/portal' : '/staff') : null;
+  const isStaff = role === 'employee' || role === 'super_admin';
+  const portalLabel = isStaff ? t('nav.management') : t('nav.portal');
 
   return (
     <>
@@ -49,7 +51,7 @@ export default function SiteHeader() {
             <ThemeToggle />
             {portalPath ? (
               <Button component={Link} to={portalPath} color="indemnity" variant="filled" size="sm" className="header-portal-button">
-                {t('nav.portal')}
+                {portalLabel}
               </Button>
             ) : (
               <div className="header-auth-actions">
@@ -77,7 +79,7 @@ export default function SiteHeader() {
       <MobileMenu opened={opened} onClose={() => setOpened(false)} home="/" links={mobileLinks}>
         {portalPath ? (
           <Button component={Link} to={portalPath} color="indemnity" size="md" fullWidth onClick={() => setOpened(false)}>
-            {t('nav.portal')}
+            {portalLabel}
           </Button>
         ) : (
           <div className="mobile-menu-auth">

@@ -10,7 +10,7 @@ import { AppError, asyncHandler } from '../utils/errors.js';
 import { isAtLeast18 } from '../utils/time.js';
 import { actorFromRequest, requestMeta, writeAudit } from '../services/audit.js';
 import { verifyCaptcha } from '../services/captcha.js';
-import { generateUniqueUsername, reserveUsername, sanitizeProfile } from '../services/accounts.js';
+import { generateUniqueUsername, reserveUsername, sanitizeProfile } from '../services/staffAccounts.js';
 import {
   identitySignIn,
   identitySignUp,
@@ -196,6 +196,9 @@ router.post('/resend-verification', authLimiter, authenticate({ allowUnverified:
     const idToken = (req.headers.authorization || '').slice(7).trim();
     const mail = await sendVerificationEmail(idToken);
     if (!mail.ok) {
+      if (mail.errorCode === 'TOO_MANY_ATTEMPTS_TRY_LATER') {
+        throw new AppError(429, 'TOO_MANY_ATTEMPTS', 'Too many attempts. Try again later.');
+      }
       if (mail.errorCode === 'OPERATION_NOT_ALLOWED' || mail.errorCode === 'PASSWORD_LOGIN_DISABLED') {
         throw new AppError(503, 'AUTH_PROVIDER_DISABLED', 'Email delivery is not enabled on the server');
       }
