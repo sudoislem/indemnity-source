@@ -626,12 +626,12 @@ export default {
   },
   resetEverything: {
     step1Title: "Tout réinitialiser ?",
-    step1Text: "Cette action supprime définitivement tous les comptes et toutes les demandes. Continuez seulement si vous êtes sûr.",
+    step1Text: "Cette action supprime définitivement tous les autres comptes et toutes les demandes. Seul votre compte Admin est conservé. Continuez seulement si vous êtes sûr.",
     continue: "Continuer",
     step2Title: "Confirmation finale",
-    step2Text: "Tous les comptes, y compris votre propre compte Admin, et toutes les demandes seront supprimés. Vous serez déconnecté. Cette action est irréversible.",
-    confirm: "Tout supprimer",
-    done: "Tous les comptes et toutes les demandes ont été supprimés. Vous avez été déconnecté."
+    step2Text: "Tous les autres comptes et toutes les demandes seront supprimés. Seul votre compte Admin est conservé. Cette action est irréversible.",
+    confirm: "Supprimer tout le reste",
+    done: "Tout le reste a été supprimé. Votre compte Admin a été conservé."
   },
   errors: {
     generic: "Une erreur est survenue. Réessayez.",

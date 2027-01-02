@@ -626,12 +626,12 @@ export default {
   },
   resetEverything: {
     step1Title: 'Reset everything?',
-    step1Text: 'This permanently deletes all accounts and all requests. Only continue if you are sure.',
+    step1Text: 'This permanently deletes all other accounts and all requests. Only your admin account is kept. Only continue if you are sure.',
     continue: 'Continue',
     step2Title: 'Final confirmation',
-    step2Text: 'All accounts, including your own admin account, and all requests will be deleted. You will be signed out. This cannot be undone.',
-    confirm: 'Delete everything',
-    done: 'All accounts and requests were deleted. You were signed out.'
+    step2Text: 'All other accounts and all requests will be deleted. Only your admin account stays. This cannot be undone.',
+    confirm: 'Delete everything else',
+    done: 'Everything else was deleted. Your admin account was kept.'
   },
   errors: {
     generic: 'Something went wrong. Try again.',

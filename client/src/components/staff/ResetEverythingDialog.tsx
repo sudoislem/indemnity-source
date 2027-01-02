@@ -14,7 +14,7 @@ interface ResetEverythingDialogProps {
 
 export default function ResetEverythingDialog({ opened, onClose }: ResetEverythingDialogProps) {
   const { t } = useTranslation();
-  const { signOut } = useAuth();
+  const { refreshProfile } = useAuth();
   const navigate = useNavigate();
   const [step, setStep] = useState(1);
   const [busy, setBusy] = useState(false);
@@ -44,9 +44,9 @@ export default function ResetEverythingDialog({ opened, onClose }: ResetEverythi
     try {
       await api.post('/api/super-admin/reset-everything', { confirm: true });
       notifications.show({ color: 'indemnity', message: t('resetEverything.done'), autoClose: 5000 });
-      await signOut();
+      await refreshProfile(true);
       onClose();
-      navigate('/');
+      navigate('/staff/dashboard', { replace: true });
     } catch (err) {
       setError(t(errorMessageKey(err)));
       setBusy(false);

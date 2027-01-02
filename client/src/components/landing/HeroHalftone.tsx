@@ -8,7 +8,7 @@ function paletteForTheme() {
   const dark = document.documentElement.dataset.theme === 'dark';
   return dark
     ? { rgb: '255, 106, 51', alpha: 0.3 }
-    : { rgb: '255, 90, 31', alpha: 0.24 };
+    : { rgb: '255, 90, 31', alpha: 0.42 };
 }
 
 function dotField(nx: number, ny: number, drift: number): number {
