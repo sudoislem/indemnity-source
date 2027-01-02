@@ -1,8 +1,8 @@
 # Indemnity
 
-Indemnity is a mobile-responsive full-stack web platform for forest fire compensation claims in Algeria. It moves a paper-based process into one trackable digital flow: a citizen files a claim with photos, a location on the map, and an estimated value in DA; staff review, resolve, or refuse it with a reason; every action is recorded in the claim timeline and the audit log; and every claim code can be verified publicly without exposing private citizen data.
+Indemnity, my graduation project which is a mobile-responsive full-stack web platform for forest fire compensation claims in Algeria. It moves a paper-based process into one trackable digital flow: a citizen files a claim with photos, a location on the map, and an amount in DA; staff review, resolve, or refuse it with a reason; every action is recorded in the claim timeline and the audit log; and every claim code can be verified publicly without exposing private citizen data.
 
-The interface is minimal and themeable: pure white background, pure black text, and fire orange accents by default, with a persisted dark theme toggle. It uses French by default, with English and Arabic available with full RTL support, native scrolling with GSAP motion, and clean JavaScript and JSX.
+The interface is minimal and themeable: pure white background, pure black text, and fire orange accents by default, with a persisted dark theme toggle. It uses English, French, and Arabic with full RTL support, native scrolling with GSAP motion, and clean JavaScript and JSX.
 
 ## Stack
 
@@ -13,7 +13,7 @@ The interface is minimal and themeable: pure white background, pure black text, 
 
 ## Repository layout
 
-- `client/` contains the Vite React app: public pages, auth pages, citizen portal, staff pages, i18n locales, shared components, and the design system in `src/base.css` and `src/design.css`.
+- `client/` contains the Vite React app: public pages, auth pages, citizen portal, staff pages, i18n locales, shared components, and the design system in `src/styles.css`.
 - `server/` contains the Express API, Firebase Admin setup, validation schemas, security middleware, services, routes, seed fixtures, and the syntax check script.
 - `firebase.json`, `firestore.rules`, `firestore.indexes.json`, and `storage.rules` hold Firebase configuration and security rules.
 - `client/.env.example` and `server/.env.example` list the environment variables for both apps.
@@ -70,20 +70,6 @@ Local URLs:
 - Client: `http://127.0.0.1:5173`
 - API health check: `http://127.0.0.1:5050/api/health`
 - Emulator UI: `http://127.0.0.1:4000`
-
-## Demo accounts
-
-The seed creates 9 accounts: one super admin, one employee, and seven citizens.
-
-| Role | Email | Password |
-| --- | --- | --- |
-| Super admin | `admin@indemnity.dz` | `Admin#2026` |
-| Employee | `employee@indemnity.dz` | `Employee#2026` |
-| Citizen | `citizen@indemnity.dz` | `Citizen#2026` |
-
-Additional seeded citizens use `Citizen#2026`: `yacine@indemnity.dz`, `lila@indemnity.dz`, `mourad@indemnity.dz`, `samira@indemnity.dz`, `walid@indemnity.dz`, and `naima@indemnity.dz`.
-
-The seed also creates 64 claims across 17 wilayas: 15 queued, 33 resolved, and 16 refused, plus history entries, internal and citizen-visible notes, notifications, audit logs, claim codes, and two contact messages.
 
 ## Environment variables
 
@@ -163,7 +149,7 @@ Package scripts:
 ### Citizen portal
 
 - `/portal/claims` lists only the signed-in citizen's claims with search, status filter, pagination, claim details, QR code, printable receipt, edit, and appeal actions.
-- `/portal/new` creates a claim with a category, description, wilaya and commune from the 69 wilayas and 1,541 communes dataset, a map-click location constrained to Algeria, compressed proof photos, and an estimated money value in DA. Drafts are saved locally in the browser.
+- `/portal/new` creates a claim with a category, description, wilaya and commune from the 69 wilayas and 1,541 communes dataset, a map-click location constrained to Algeria, compressed proof photos, and a requested amount in DZD. Drafts are saved locally in the browser.
 - `/portal/claims/:claimId/edit` allows edits while a claim is queued.
 - `/portal/claims/:claimId/receipt` renders a printable receipt with a QR code that opens the public verification page.
 - `/portal/settings` and `/staff/settings` share Account Settings: edit first name, last name, username, phone, and email; change password; disable the account; or delete it. Email changes start a new verification flow, disabling signs the account out, and deletion removes the profile, username reservation, and Auth user.
